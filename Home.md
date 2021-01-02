@@ -10,3 +10,11 @@ Die Plattform Jitsi Admin ist Open Source auf GitHub https://github.com/H2-inven
 
 * [Mindestanforderungen:](https://github.com/H2-invent/jitsi-admin/wiki/Mindestanforderungen-an-den-Server)
 * [Get Started](https://github.com/H2-invent/jitsi-admin/wiki/Get-Started)
+
+## Jitsi Meet JWT Konfiguration
+Damit Jitsi Meet und Jitsi Admin mit dem JWT Token eingerichtet werden können muss folgendermaßen vorgangen werden:
+
+[Jitsi Meet JWT](https://github.com/jitsi/lib-jitsi-meet/blob/master/doc/tokens.md)
+[Jitsi JWT Moderator Token](https://github.com/nvonahsen/jitsi-token-moderation-plugin)
+
+Wenn es Probleme bei der Jitsi Meet Konfiguration gibt können wir Sie gerne beraten oder den Server einrichten.
