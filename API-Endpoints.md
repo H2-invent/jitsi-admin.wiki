@@ -84,7 +84,7 @@ http://localhost:8000/api/v1/room
 "text": "Erfolgreich gelöscht"
 }
 ```
-### Einen Teilnehmen zu einer Konferenz hinzufügen (POST /api/v1/user)
+### Einen Teilnehmer zu einer Konferenz hinzufügen (POST /api/v1/user)
   #### Request:
 ```  
 http://localhost:8000/api/v1/user
@@ -101,7 +101,7 @@ http://localhost:8000/api/v1/user
 "text": "Teilnehmer test@local.desd erfolgreich hinzugefügt"
 }
 ```
-### Einen Teilnahmen von einer Konferenz löschen (DELETE / api/v1/user)
+### Einen Teilnehmer von einer Konferenz löschen (DELETE / api/v1/user)
   #### Request:
 ```
 http://localhost:8000/api/v1/user
