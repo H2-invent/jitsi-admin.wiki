@@ -10,8 +10,8 @@ Jitsi Admin is a FOSS (Free and Open Source) enterprise web application that can
 The Jitsi Admin platform is open source available on GitHub https://github.com/H2-invent/jitsi-admin. The Jitsi Admin can be installed on a virtual server. In addition, any interested Jitsi user can register, manage and schedule conferences on their private Jitsi server on the platform hosted by H2 invent https://jitsi-admin.de. For this, only a registration without specifying a payment method is required. The registered Jitsi servers can be shared with other Jitsi Admin users, but do not have to be. Conference organizers do not need to create a user account in Jitsi Admin. It is sufficient if the organizer has created a user and a server.
 
 ## Jitsi Admin installation:
-* [Minimum Requirements:](https://github.com/H2-invent/jitsi-admin/wiki/Mindestanforderungen-an-den-Server)
-* [Get Started](https://github.com/H2-invent/jitsi-admin/wiki/Get-Started)
+* [Minimum Requirements:](https://github.com/H2-invent/jitsi-admin/wiki/Minimum-server-requirements-English)
+* [Get Started](https://github.com/H2-invent/jitsi-admin/wiki/Get-Started-English)
 * [Instructions for creating a conference ](https://h2-invent.com/post/howtos/jitsi-meeting-erstellen)
 
 ## Jitsi Meet JWT Configuration:
