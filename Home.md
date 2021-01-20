@@ -1,4 +1,5 @@
 # Welcome to the Jitsi Admin wiki!
+__(German Version below)__
 
 __Open Source Jitsi Planner Plattform__
 
