@@ -1,7 +1,28 @@
 # Welcome to the Jitsi Admin wiki!
 
-__Open Source Jitsi Admin__
+__Open Source Jitsi Planner Plattform__
 
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.0%20adopted-ff69b4.svg)](code_of_conduct.md)
+
+Jitsi Admin is a FOSS (Free and Open Source) enterprise web application that can be run on its own root or vServer.
+
+The Jitsi Admin platform is open source available on GitHub https://github.com/H2-invent/jitsi-admin. The Jitsi Admin can be installed on a virtual server. In addition, any interested Jitsi user can register, manage and schedule conferences on their private Jitsi server on the platform hosted by H2 invent https://jitsi-admin.de. For this, only a registration without specifying a payment method is required. The registered Jitsi servers can be shared with other Jitsi Admin users, but do not have to be. Conference organizers do not need to create a user account in Jitsi Admin. It is sufficient if the organizer has created a user and a server.
+
+## Jitsi Admin installation:
+* [Minimum Requirements:](https://github.com/H2-invent/jitsi-admin/wiki/Mindestanforderungen-an-den-Server)
+* [Get Started](https://github.com/H2-invent/jitsi-admin/wiki/Get-Started)
+* [Instructions for creating a conference ](https://h2-invent.com/post/howtos/jitsi-meeting-erstellen)
+
+## Jitsi Meet JWT Configuration:
+In order for Jitsi Meet and Jitsi Admin to be set up with the JWT token the following procedure must be followed:
+
+* [Jitsi Meet JWT from Jitsi](https://github.com/jitsi/lib-jitsi-meet/blob/master/doc/tokens.md)
+* [Jitsi JWT Moderator Token by nvonahsen](https://github.com/nvonahsen/jitsi-token-moderation-plugin)
+
+If there are problems with the Jitsi Meet configuration we can advise you or set up the server.
+
+
+# German Version
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.0%20adopted-ff69b4.svg)](code_of_conduct.md)
 
 Jitsi Admin ist eine FOSS (Free and Open Source) Enterprise Webanwendung, die auf einem eigenen Root oder vServer betrieben werden kann.
