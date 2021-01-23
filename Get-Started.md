@@ -37,6 +37,7 @@ Führen Sie dafür den Befehl in der SSH Konsole auf dem Server aus. Wenn die my
 ````
 php bin/console doctrine:schema:create
 php bin/console doctrine:schema:update --force
+php bin/console doctrine:migrations:version --add --all
 ````
 
 ## 6. NPM install und NPM run build
