@@ -37,6 +37,7 @@ To do this, run the command in the SSH console on the server. If the mySQL data 
 ````
 php bin/console doctrine:schema:create
 php bin/console doctrine:schema:update --force
+php bin/console doctrine:migrations:version --add --all
 ````
 
 ## 6. NPM install and NPM run build
