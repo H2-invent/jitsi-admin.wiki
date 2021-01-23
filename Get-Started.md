@@ -56,3 +56,5 @@ bash BranchPipeline.sh
 Es liegt im Ermessen des Betreibers, den Server gegen Hackerangriffe zu schützen.
 
 Nutzen Sie Server in einer private Cloud zu betreiben und die Angriffsvektoren so gering wie möglich zu halten. Setzten Sie eine Server Firewall und einen nginx Load Ballancer für eine bessere Verfügbarkeit ein. Installieren Sie auditd auf den Servern um mögliche Konfigurationsänderungen festhalten zu können. Nutzen Sie Fail2Ban für einen kontrollierteren SSH Zugriff auf den Servern Konfigurieren Sie ssh Key basierten SSH Zugriff
+## 9. Setup your first jitsi meeting
+[Visit this page](https://h2-invent.com/post/howtos/jitsi-meeting-erstellen)
