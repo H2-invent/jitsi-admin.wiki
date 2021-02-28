@@ -2,16 +2,14 @@
 # API
 Mit der API ist es möglich Konferenzen durch eine andere Anwendung erzeugen zu lassen.
 
-Es muss in die Datenbank ap_key manuel eine client_iD und ein client_secret eingeben werden.
-Bei jedem request an die API muss der der API Secret über den parameter clientSecret mitgegeben werden.
 Es sollten nur Zugriffe von einem Backend-Server auf den Jitsi-Admin durchgeführt werden.
+Alle Request müssen mit dem in den Enterprise Einstellungen erstellten API-Tokens als Authorization Header (Bearer Token) durchgeführt werden
 
-
-### Infos zu einer Konferenz (GET /api/v1/{uidReal})
+### Infos zu einer Konferenz (GET /api/v1/info/{uidReal})
   
 #### Request
 ```  
-http://localhost:8000/api/v1/57d4d52d3c1f38c28e9f101f031a631f
+http://localhost:8000/api/v1/info/57d4d52d3c1f38c28e9f101f031a631f
 ```  
 #### Response
 ```json  
@@ -40,8 +38,7 @@ http://localhost:8000/api/v1/room
 &duration=70
 &server=serverURL
 &start=2021-02-01T13:00
-&clientSecret=secret
-&keycloakId=id des Users
+&keycloakId=id_des_Users (optional nur wenn der selbe Keycloak verwendet wird)
 ```  
   #### Response:
 ```json  
@@ -59,7 +56,6 @@ http://localhost:8000/api/v1/room
 &duration=45
 &server=serverURL
 &start=2021-02-02T13:00
-&clientSecret=secret
 &uid=57d4d52d3c1f38c28e9f101f031a631f
 ```  
   #### Response:
@@ -75,7 +71,6 @@ http://localhost:8000/api/v1/room
 ```  
 http://localhost:8000/api/v1/room
 ?uid=57d4d52d3c1f38c28e9f101f031a631f
-&clientSecret=secret
 ```  
   #### Response
 ```json  
@@ -90,7 +85,7 @@ http://localhost:8000/api/v1/room
 http://localhost:8000/api/v1/user
 ?uid=57d4d52d3c1f38c28e9f101f031a631f
 &email=test@local.de
-&clientSecret=secret
+
 ```  
   #### Response
 ```json  
@@ -107,7 +102,6 @@ http://localhost:8000/api/v1/user
 http://localhost:8000/api/v1/user
 ?uid=57d4d52d3c1f38c28e9f101f031a631f
 &email=test@local.de
-&clientSecret=secret
 ```  
   #### Response
 ```json  
@@ -123,8 +117,7 @@ http://localhost:8000/api/v1/user
 ```
 http://localhost:8000/api/v1/serverInfo
 ?email=user@userToCHeck.de
-&keycloakId=id
-&clientSecret=secret
+&keycloakId=id (optional nur wenn der selbe Keycloak verwendet wird)
 ```
 #### Response
 ```json
