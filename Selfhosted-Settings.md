@@ -2,9 +2,14 @@
 
 ## Set up Jitsi-admin and Keycloak
 ### Add a new group in Keycloak
+you need at least a group to connect servers to
+you need a group for admins which are alloed to creat new servers on the jitsi-admin
 ![new Group](https://user-images.githubusercontent.com/22790152/111772206-e56fe480-88ac-11eb-872e-8141337d95a8.png)
+
 ### Create new group mapper
 ![Create group mapper](https://user-images.githubusercontent.com/22790152/111772204-e4d74e00-88ac-11eb-948f-e1d6e5db51a7.png)
+
+Add now Users to the group which you just have created
 
 
 ### select if you want to allow that all users can create new server or only the admins
