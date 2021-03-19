@@ -38,4 +38,5 @@ a keycloakgroup looks like this: __/all__
 
 if you use windows, you need to put an leading slash infront of the group so it looks like this :__//all__
 
-
+## Result
+all users which are in the keycloakgroup can now create rooms in the server which is attached via the keycloak group
