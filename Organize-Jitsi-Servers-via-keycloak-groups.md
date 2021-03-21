@@ -28,8 +28,8 @@ laf_administratorEmail=myAdmin@localhost.de
 The ServerId you can find in the database or when you hover over the server setting in the url
 
 start up a console in the jitsi-admin director and type:
+`php bin/console app:connectServerAndGroups <serverId> <keycloakGroup>`
 
-php bin/console app:connectServerAndGroups <serverId> <keycloakGroup>
 
 a keycloakgroup looks like this: __/all__
 
@@ -39,8 +39,8 @@ if you use windows, you need to put an leading slash infront of the group so it 
 The ServerId you can find in the database or when you hover over the server setting in the url
 
 start up a console in the jitsi-admin director and type:
+`php bin/console app:removeServerAndGroups <serverId> <keycloakGroup>`
 
-php bin/console app:removeServerAndGroups <serverId> <keycloakGroup>
 
 a keycloakgroup looks like this: __/all__
 
