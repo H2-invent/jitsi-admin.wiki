@@ -37,6 +37,7 @@ To do this, run the command in the SSH console on the server. If the mySQL data 
 ````
 php bin/console doctrine:schema:create
 php bin/console doctrine:schema:update --force
+php bin/console doctrine:mig:mig  --> this will lead to an error but it is okay
 php bin/console doctrine:migrations:version --add --all
 ````
 
