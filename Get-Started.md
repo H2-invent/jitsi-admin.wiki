@@ -22,6 +22,32 @@ Symfony benötigt die Option **FollowSymLinks **und **mod_rewrite** aktivert. Gr
 
 [Apache2 VirtualHost Config](https://github.com/H2-invent/jitsi-admin/wiki/Apache-Config)
 
+**Es wird mindestens php 7.4 benötigt**
+
+Die folgenden PHP Erweiterungen sind erforderlich:
+
+php7.4
+php7.4-mbstring
+php7.4-xsl
+php7.4-dom
+php7.4-xml
+php7.4-gd
+php7.4-zip
+php7.4-intl
+php7.4-curl
+php7.4-mysql
+libapache2-mod-php7.4
+
+Damit die JS und CSS Dateien genereiert werden können muss nodeJS installiert sein
+
+npm
+nodejs
+
+Damit alle Abhängigkeiten installiert werden, wird der Jitsi-Admin mit einer composer.phar Datei ausgeliefert.
+
+Composer kann jedoch auch selbst installiert werden.
+
+
 ## 4. Vendor Dateien mit dem Composer installieren
 Im nächsten Schritt müssen Sie alle Vendor Dateien über den composer installieren
 
