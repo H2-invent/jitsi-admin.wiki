@@ -18,9 +18,34 @@ A keycloak server must be entered in the ENV. For this, a new client must also b
 ### 3.1 Apache configuration
 For the Apache server a VirtualHost Config is still needed.
 
-Symfony needs the **FollowSymLinks **option and **mod_rewrite** enabled. Basically, **SSL encryption** is also recommended.
+Symfony needs the **FollowSymLinks** option and **mod_rewrite** enabled. Basically, **SSL encryption** is also recommended.
 
 [Apache2 VirtualHost Config](https://github.com/H2-invent/jitsi-admin/wiki/Apache-Config)
+
+**At least PHP 7.4 is needed**
+
+For a propper installation you need the following php-extensions:
+
+- php7.4
+- php7.4-mbstring
+- php7.4-xsl
+- php7.4-dom
+- php7.4-xml
+- php7.4-gd
+- php7.4-zip
+- php7.4-intl
+- php7.4-curl
+- php7.4-mysql
+- libapache2-mod-php7.4
+
+To generate the JS and CSS files the Jitsi-admin uses nodeJs
+
+- npm
+- nodejs
+
+To install the dependencies we deliver the Jitsi-Admin already with a composer.phar
+
+
 
 ## 4. install vendor files with composer
 In the next step you have to install all vendor files using composer
