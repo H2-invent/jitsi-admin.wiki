@@ -37,6 +37,7 @@ php7.4-intl
 php7.4-curl
 php7.4-mysql
 libapache2-mod-php7.4
+php7.4-ldap
 
 Damit die JS und CSS Dateien genereiert werden können muss nodeJS installiert sein
 
