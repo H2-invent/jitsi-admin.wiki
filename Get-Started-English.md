@@ -37,6 +37,7 @@ For a propper installation you need the following php-extensions:
 - php7.4-curl
 - php7.4-mysql
 - libapache2-mod-php7.4
+- php7.4-ldap
 
 To generate the JS and CSS files the Jitsi-admin uses nodeJs
 
