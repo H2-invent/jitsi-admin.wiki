@@ -118,5 +118,35 @@ It is up to the operator's discretion to protect the server against hacking.
 
 Use server to run in a private cloud and keep the attack vectors as low as possible. Deploy server firewall and nginx load ballancer for better availability. Install auditd on the servers to keep track of possible configuration changes. Use Fail2Ban for more controlled SSH access on the servers Configure ssh key based SSH access.
 
-## 9. Setup your first jitsi meeting
+## 9. Create Cron jobs
+some tasks have to done in regular intervalls. To enable the cronjob add thi command to you ctrontab:
+`* * * * * /var/www/jitsi-admin/bin/console cron:run 1>> /dev/null 2>&1`
+After this add the following cronjobs to the application by change to the app directory (/var/www/jitsi-admin) and enter the following command:
+`php bin/console cron:create`
+Here the following tasks have to be added:
+```
+sendReminder
+app:cron:sendReminder
+*/10 * * * *
+Send the notification 
+```
+```
+cleanCron
+cron:reports:truncate 30
+0 */1 * * *
+delete old reports after 30 days
+```
+```
+IndexUser
+app:index:user
+0 */1 * * *
+reindex users
+```
+```
+CleanupLobby
+app:lobby:cleanUp 2
+*/10 *  *  *  *
+delete old lobby users after 2 hours
+
+## 10. Setup your first jitsi meeting
 [Visit this page](https://h2-invent.com/post/howtos/jitsi-meeting-erstellen)
