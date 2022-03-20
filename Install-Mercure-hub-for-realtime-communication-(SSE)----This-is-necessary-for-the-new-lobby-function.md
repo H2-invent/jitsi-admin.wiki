@@ -22,8 +22,8 @@ to setup the reverse route the following part has to be added in you apache conf
 here comes the normal jitsi-admin config
 </VirtualHost>
 
-ProxyPass /.well-known  http://127.0.0.1:3000/.well-known
-ProxyPassReverse /.well-known http://127.0.0.1:3000/.well-known
+ProxyPass /.well-known  http://127.0.0.1:3000/.well-known/mercure
+ProxyPassReverse /.well-known http://127.0.0.1:3000/.well-known/mercure
 ProxyPass /healthz http://127.0.0.1:3000/healthz
 ProxyPassReverse /healthz  http://127.0.0.1:3000/healthz
 ```
