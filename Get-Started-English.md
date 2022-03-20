@@ -46,7 +46,9 @@ To generate the JS and CSS files the Jitsi-admin uses nodeJs
 
 To install the dependencies we deliver the Jitsi-Admin already with a composer.phar
 
-
+### 3.2 Install mercure hub to enable realtime commnication
+install Mercure-hub to get realtime communication between the clients and the server
+ [Install Mercure hub](https://github.com/H2-invent/jitsi-admin/wiki/Install-Mercure-hub-for-realtime-communication-(SSE)----This-is-necessary-for-the-new-lobby-function)
 
 ## 4. install vendor files with composer
 In the next step you have to install all vendor files using composer
