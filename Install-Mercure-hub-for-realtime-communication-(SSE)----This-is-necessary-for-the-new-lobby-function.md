@@ -1,7 +1,8 @@
 First the mercure hub has to be downloaded and installed as described.
 Fot this, follow the instruction on the mercure rocks page:
 https://mercure.rocks/docs/hub/install
-
+You get the latest binary from here:
+https://github.com/dunglas/mercure/releases
 We recommend to crate a systemd file to restart the mercure service automaticals on server restart.
 
 normaly the mercure hib listen on tpc:3000 port for the clients to connect to. To prevent to many open porty on the server, here it is necessary to forward a request to the apache webserver to the mercure-hub.
