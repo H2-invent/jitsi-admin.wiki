@@ -8,7 +8,17 @@ https://github.com/dunglas/mercure/releases
 
 
 take your package from the release page and download it into __/bin/mercure__ directory
-extract the tar falie with 
+extract the tar file with 
+`tar -xf mercure_0.13.0_Linux_x86_64.tar.gz`
+
+example for debian
+````
+cd /bin/
+mkdir mercure
+wget https://github.com/dunglas/mercure/releases/download/v0.13.0/mercure_0.13.0_Linux_x86_64.tar.gz
+tar -xf mercure_0.13.0_Linux_x86_64.tar.gz
+```
+extract the tar file with 
 `tar -xf mercure_0.13.0_Linux_x86_64.tar.gz`
 
 The mercure must be configured.
@@ -59,6 +69,7 @@ route {
 
 ```
 ## Create mercure service
+
 We recommend to crate a systemd file to restart the mercure service automaticals on server restart.
 Sample Config for mercure.service
 
