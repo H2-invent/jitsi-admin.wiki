@@ -49,7 +49,7 @@ Damit alle Abhängigkeiten installiert werden, wird der Jitsi-Admin mit einer co
 Composer kann jedoch auch selbst installiert werden.
 
 ### 3.2 Mercure Hub installieren
-Es ist unbeding notwendig den mercure hub auf dem server zu installieren und diesen als Service laufen zu lassen.
+Es ist unbedingt notwendig den mercure hub auf dem Server zu installieren und diesen als Service laufen zu lassen. Der Mercure hub sorgt für eine bidirektionale Kommunikation zwischen Server und Client.
 
  [Install Mercure hub](https://github.com/H2-invent/jitsi-admin/wiki/Install-Mercure-hub-for-realtime-communication-(SSE)----This-is-necessary-for-the-new-lobby-function)
 
