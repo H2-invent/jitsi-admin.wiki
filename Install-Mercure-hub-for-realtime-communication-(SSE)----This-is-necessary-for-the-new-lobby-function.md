@@ -31,3 +31,5 @@ to check the mercure is working and the apache is configured correctly, go to
 `http(s)://<serverUrl>/healthz`
 there mus be a white page shown and no 404 error from the jitsi-admin.
 
+Add the jitsi-admin url in your local .env.local file:
+`MERCURE_URL=<here goes your domain>/.well-known/mercure`
