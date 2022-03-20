@@ -123,5 +123,5 @@ delete old lobby users after 2 hours
 ```
 
 
-## 9. Setup your first jitsi meeting
+## 10. Setup your first jitsi meeting
 [Visit this page](https://h2-invent.com/post/howtos/jitsi-meeting-erstellen)
