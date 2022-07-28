@@ -35,6 +35,7 @@ From here you can decide if you want to use the jitsi-admin only for local testi
 * Docker and docker compose installed
 * sed installed
 * Debian 10 or comparable
+* Docker engine version > 19.03.0 [Docker Version check](https://docs.docker.com/compose/compose-file/compose-versioning/#compatibility-matrix)
 
 start the installer with 
 `bash installDocker.sh`
