@@ -15,13 +15,11 @@ To install the jwebsocket on your system follow these steps on an ubuntu or debi
 ````
 ## Copy node files into bin directory
 ```
-
-mkdir -p /bin/jitsi-admin/websocket
 cd /bin
 git clone https://github.com/H2-invent/jitsi-admin.git
 
 ```
-## Create systemd file to run node as an service
+## Create systemd file to run node as a service
 ``` bash
 #/etc/systemd/system/jitsi-admin-websocket.service
 [Unit]
@@ -35,7 +33,7 @@ git clone https://github.com/H2-invent/jitsi-admin.git
      Type=simple
      WorkingDirectory=/bin/jitsi-admin/nodejs
     
-	Environment= WEBSOCKET_SECRET='secret_jwt_goes_here' AWAY_TIME='time in min when user is automaticaly away' PORT=3000
+     Environment= WEBSOCKET_SECRET='secret_jwt_goes_here' AWAY_TIME='time in min when user is automaticaly away' PORT=3000
      ExecStart=node websocket.js
      StandardOutput=file:/var/log/jitsi-websocket/access.log
      StandardError=file:/var/log/jitsi-websocket/error.log
