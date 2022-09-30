@@ -87,11 +87,17 @@ Here you can now set up you keycloak as wished.
 ### I want to see the traefik Services:
 Go to http/s://traefik.<yourDomain>
 
+## Restriction
+* Not working behind reverse Proxy. 
+
+
 ## Troubleshoooting
 
-Installation throws error after instaling jitsi-admin in docker
-1. __This deletes all volumes and all stored data!!__
-2. docker-compose down -v
-2. git add .
-3. git stash
-4. bash installDocker.sh
+Installation throws 500 error after instaling jitsi-admin in docker
+__This deletes all volumes and all stored data!!__
+```
+docker-compose down -v
+git add .
+git stash
+bash installDocker.sh
+```
