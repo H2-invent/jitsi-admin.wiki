@@ -87,3 +87,11 @@ Here you can now set up you keycloak as wished.
 ### I want to see the traefik Services:
 Go to http/s://traefik.<yourDomain>
 
+## Troubleshoooting
+
+Installation throws error after instaling jitsi-admin in docker
+1. __This deletes all volumes and all stored data!!__
+2. docker-compose down -v
+2. git add .
+3. git stash
+4. bash installDocker.sh
