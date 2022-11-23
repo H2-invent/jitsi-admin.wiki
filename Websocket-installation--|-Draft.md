@@ -3,7 +3,9 @@
 After version 0.75.x we change from mercure HUB, who was a SSE service to a real node websocket. With this service we have a lot of more opportunities and can go in a modern future with the jitsi-admin.
 To install the jwebsocket on your system follow these steps on an ubuntu or debian.
 
-> __Important:__ The WEBSOCKET_SECRET parameter in the service must match the MERCURE_JWT_SECRET parameter in the jitsi-admin .env.local file.
+> [!IMPORTANT]
+> The WEBSOCKET_SECRET parameter in the service must match the MERCURE_JWT_SECRET parameter in the jitsi-admin .env.local file.
+
 ## Install Node 16
 ````bash
        sudo apt update
