@@ -39,7 +39,8 @@ npm install
      Type=simple
      WorkingDirectory=/bin/jitsi-admin/nodejs
     
-     Environment= WEBSOCKET_SECRET='secret_jwt_goes_here' AWAY_TIME='time in min when user is automaticaly away' PORT=3000
+     Environment= WEBSOCKET_SECRET='MY_SECRET' AWAY_TIME='time in min when user is automaticaly away' PORT=3000 
+#change MY_SECRET to the Secret you set in the jitsi-adin.env
      ExecStart=node websocket.js
      StandardOutput=file:/var/log/jitsi-websocket/access.log
      StandardError=file:/var/log/jitsi-websocket/error.log
