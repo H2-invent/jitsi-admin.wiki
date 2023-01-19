@@ -17,9 +17,12 @@ To install the jwebsocket on your system follow these steps on an ubuntu or debi
        v16.1.0
 ````
 ## Copy node files into bin directory
+make sure you have a Version with a websocket. This is >0.75.0
 ```
 cd /bin
 git clone https://github.com/H2-invent/jitsi-admin.git
+cd jitsi-admin/nodejs
+npm install
 
 ```
 ## Create systemd file to run node as a service
@@ -49,6 +52,7 @@ git clone https://github.com/H2-invent/jitsi-admin.git
 ## Enable the Websocket Service
 
 ```
+mkdir mkdir /var/log/jitsi-websocket/
 systemctl daemon-reload
 systemctl enable jitsi-admin-websocket.service
 systemctl start jitsi-admin-websocket.service
