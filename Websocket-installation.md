@@ -19,9 +19,9 @@ To install the jwebsocket on your system follow these steps on an ubuntu or debi
 ## Copy node files into bin directory
 make sure you have a Version with a websocket. This is >0.75.0
 ```
-cd /bin
-git clone https://github.com/H2-invent/jitsi-admin.git
-cd jitsi-admin/nodejs
+mkdir /opt/jitsi-admin-websocket
+cp -r nodejs/ /opt/jitsi-admin-websocket/
+cd /opt/jitsi-admin-websocket
 npm install
 
 ```
@@ -37,11 +37,11 @@ npm install
 
      [Service]
      Type=simple
-     WorkingDirectory=/bin/jitsi-admin/nodejs
+     WorkingDirectory=/opt/jitsi-admin-websocket/nodejs
     
-     Environment= WEBSOCKET_SECRET='MY_SECRET' AWAY_TIME='time in min when user is automaticaly away' PORT=3000 
-#change MY_SECRET to the Secret you set in the jitsi-adin.env
-     ExecStart=node websocket.js
+     Environment= WEBSOCKET_SECRET='MY_SECRET'
+#change MY_SECRET to the Secret you set in the jitsi-admin.env
+     ExecStart=node .
      StandardOutput=file:/var/log/jitsi-websocket/access.log
      StandardError=file:/var/log/jitsi-websocket/error.log
      Restart=always
@@ -59,4 +59,12 @@ systemctl enable jitsi-admin-websocket.service
 systemctl start jitsi-admin-websocket.service
 systemctl restart jitsi-admin-websocket.service
 ```
+
+## Set the websocket in the .env.local file of the jitsi-admin directory
+
+###> symfony/mercure-bundle ###
+MERCURE_URL=http://localhost:3000/.well-known/mercure
+MERCURE_PUBLIC_URL=<yourdomain>
+MERCURE_JWT_SECRET=MY_SECRET #Set here the Secret as in the systemd file
+###< symfony/mercure-bundle ###
 
