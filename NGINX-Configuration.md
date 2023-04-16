@@ -2,7 +2,7 @@
 
 This only works with latest Ubuntu where PHP8.2 ist already in the repo
 ```
-apt install nginx nginx-extras curl php8.2 php8.2-{fpm,common,cli,ldap,curl,mbstring,json,gd,mysqli,xml,gettext,fileinfo,fileinfo,ctype,zip,intl,mcrypt,mysql}
+apt install nginx nginx-extras curl php8.2 php8.2-{fpm,common,cli,ldap,curl,mbstring,json,gd,mysqli,xml,gettext,fileinfo,fileinfo,ctype,zip,intl,mcrypt,mysql,sqlite3}
 ```
 
 
