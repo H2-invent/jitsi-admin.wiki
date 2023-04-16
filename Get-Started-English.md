@@ -1,157 +1,72 @@
+## Recomondations:
+* Keycloak SSO Server (If you don`t know what a keycloak is, I would recomend you to install the docker version [Docker Installation](https://github.com/H2-invent/jitsi-admin/wiki/Install-jitsi-admin-in-docker) )
+  * Realm, URL, Client ID, Client Secret
+* MYSQL Database
+* Ubuntu 22 OS
+
 ## 1. Download or Git Clone
-Install all needed dependencies
-```
-sudo apt install nginx nginx-extras curl php php-{fpm,common,cli,ldap,curl,mbstring,json,gd,mysqli,xml,fileinfo,fileinfo,ctype,zip,intl,mysql,sqlite3}
-```
+
 Go into /var/www/html
 ```
-cd /var/www/html
+cd /var
+mkdir wwww
+cd www
 ```
-Download the documents as a .ZIP archive to your local PC or directly to the server via SSH using Git Clone.
+Download the documents as a .ZIP archive to your local PC or directly to the server via SSH using Git Clone to clone the repo.
+`sudo wget https://github.com/H2-invent/jitsi-admin/archive/refs/heads/master.zip`
+`unzip jitsi-admin-master.zip`
+`mv jitsi-admin-master jitsi-admin`
 
 Unzip the ZIP archive to the desired location and continue the installation via the server (SSH) console.
 
 All SRC and template files are included in this archive. The database must be created and set up separately later.
 
 ## 2. create database ore use sqlite 
-The default databse is a sqlite
-Create an empty mySQL database. The mySQL user must have all rights for this database. The mySQL user must be entered in the .env.local.
+The default database is a sqlite
+Create an empty mySQL database. The mySQL user must have all rights for this database. 
+```bash
+    sudo apt install mysql-server
+    sudo systemctl start mysql.service
+    mysql
+    CREATE DATABASE jitsi_admin;
+    CREATE USER 'jitsiadmin'@'localhost' IDENTIFIED  BY 'add_strong_password';
+    GRANT ALL PRIVILEGES ON jitsi_admin.* TO 'jitsiadmin'@'localhost';
+    FLUSH PRIVILEGES;
+    exit;
+```
 
-## 3. Create .env.local
-Create an empty .env.local file in the root directory of Jitsi Admin and copy the text with your customizations into it.
+## 3. start setup pipeline
+After the setup is complete, run the pipeline to create missing folders and adjust permissions. It is important that the cache and log folders have the correct permissions of the Apache user, because Symfony has to write to these folders.
+````
+sudo bash install.sh
+````
+**At least PHP 8.1 is needed**
 
-A keycloak server must be entered in the ENV. For this, a new client must also be created on the Keycloak.
+### 3.1 Config Websocket secrets
+replace 
 
-[For example the .env.local from the Master Branch](https://github.com/H2-invent/jitsi-admin/blob/master/.env.sample)
-
-### 3.1 NGINX CONFIGURATION
+## 4. NGINX CONFIGURATION
 For the nginx server a VirtualHost Config is still needed.
-
-Symfony needs the **FollowSymLinks** option and **mod_rewrite** enabled. Basically, **SSL encryption** is also recommended.
 
 [Nginx VirtualHost Config](https://github.com/H2-invent/jitsi-admin/wiki/NGINX-Configuration)
 
-**At least PHP 8.1 is needed**
-
-For a propper installation you need the following php-extensions:
-
-- php
-- php-mbstring
-- php-xsl
-- php-dom
-- php-xml
-- php-gd
-- php-zip
-- php-intl
-- php-curl
-- php-mysql
-- php-ldap
-
-To generate the JS and CSS files the Jitsi-admin uses nodeJs
-
-- npm
-- nodejs
-
-To install the dependencies we deliver the Jitsi-Admin already with a composer.phar
-
-### 3.2 Install Websocket
-install the websocket get realtime communication between the clients and the server
- [Install Websocket](https://github.com/H2-invent/jitsi-admin/wiki/Websocket-installation)
-
-## 4. install vendor files with composer
-In the next step you have to install all vendor files using composer
-
-To do this, run the command in the SSH console.
-````
-php composer.phar install
-````
-
-## 5. initiate database
-Create the database schema via the SSH console using one of the following commands.
-
-To do this, run the command in the SSH console on the server. If the mySQL data is correctly created in the .env.local the database schema will be created.
-````
-php bin/console doctrine:mig:mig
-````
-
-## 6. NPM install and NPM run build
-All static JavaScript documents are downloaded afterwards and processed with WebPack. NodeJS is therefore required on the server to build the CSS and JS data. The first run of npm install can take a long time and load the server to 100%.
-````
-npm install
-npm run build
-````
-
-## 7. start setup pipeline
-After the setup is complete, run the pipeline to create missing folders and adjust permissions. It is important that the cache and log folders have the correct permissions of the Apache user, because Symfony has to write to these folders.
-````
-bash install.sh
-````
-## 9. Create Cron jobs
-some tasks have to done in regular intervalls. To enable the cronjob add thi command to you ctrontab:
-`* * * * * /var/www/jitsi-admin/bin/console cron:run 1>> /dev/null 2>&1`
-After this add the following cronjobs to the application by change to the app directory (/var/www/jitsi-admin) and enter the following command:
-`php bin/console cron:create`
-Here the following tasks have to be added:
-```
-sendReminder
-app:cron:sendReminder
-*/10 * * * *
-Send the notification 
-```
-```
-cleanCron
-cron:reports:truncate 30
-0 */1 * * *
-delete old reports after 30 days
-```
-```
-IndexUser
-app:index:user
-0 */1 * * *
-reindex users
-```
-```
-CleanupLobby
-app:lobby:cleanUp 2
-*/10 *  *  *  *
-delete old lobby users after 2 hours
+```bash
+nano /etc/nginx/sites-enabled/jitsi-admin.conf
+....
+server_name <mydomain.com>; #replace <mydomain.com> with your domain
+.....
 ```
 
-
-## 8. server hardening
+## 6. server hardening
 It is up to the operator's discretion to protect the server against hacking.
 
 Use server to run in a private cloud and keep the attack vectors as low as possible. Deploy server firewall and nginx load ballancer for better availability. Install auditd on the servers to keep track of possible configuration changes. Use Fail2Ban for more controlled SSH access on the servers Configure ssh key based SSH access.
 
-## 9. Create Cron jobs
+## 7. Create Cron jobs
 some tasks have to done in regular intervalls. To enable the cronjob add thi command to you ctrontab:
 `* * * * * /var/www/jitsi-admin/bin/console cron:run 1>> /dev/null 2>&1`
 After this add the following cronjobs to the application by change to the app directory (/var/www/jitsi-admin) and enter the following command:
-`php bin/console cron:create`
-Here the following tasks have to be added:
-```
-sendReminder
-app:cron:sendReminder
-*/10 * * * *
-Send the notification 
-```
-```
-cleanCron
-cron:reports:truncate 30
-0 */1 * * *
-delete old reports after 30 days
-```
-```
-IndexUser
-app:index:user
-0 */1 * * *
-reindex users
-```
-```
-CleanupLobby
-app:lobby:cleanUp 2
-*/10 *  *  *  *
-delete old lobby users after 2 hours
 
-## 10. Setup your first jitsi meeting
+
+## 8. Setup your first jitsi meeting
 [Visit this page](https://h2-invent.com/post/howtos/jitsi-meeting-erstellen)

@@ -21,7 +21,7 @@ upstream keycloak {
 server {
 listen 80;
 
-server_name mydomain.com;
+server_name mydomain.com; #replace domain to your domain
 
 root /var/www/jitsi-admin/public;
 index index.php;
