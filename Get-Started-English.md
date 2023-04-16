@@ -15,14 +15,14 @@ A keycloak server must be entered in the ENV. For this, a new client must also b
 
 [For example the .env.local from the Master Branch](https://github.com/H2-invent/jitsi-admin/blob/master/.env.sample)
 
-### 3.1 Apache configuration
-For the Apache server a VirtualHost Config is still needed.
+### 3.1 NGINX CONFIGURATION
+For the nginx server a VirtualHost Config is still needed.
 
 Symfony needs the **FollowSymLinks** option and **mod_rewrite** enabled. Basically, **SSL encryption** is also recommended.
 
-[Apache2 VirtualHost Config](https://github.com/H2-invent/jitsi-admin/wiki/Apache-Config)
+[Nginx VirtualHost Config](https://github.com/H2-invent/jitsi-admin/wiki/NGINX-Configuration)
 
-**At least PHP 7.4 is needed**
+**At least PHP 8.1 is needed**
 
 For a propper installation you need the following php-extensions:
 
@@ -46,9 +46,9 @@ To generate the JS and CSS files the Jitsi-admin uses nodeJs
 
 To install the dependencies we deliver the Jitsi-Admin already with a composer.phar
 
-### 3.2 Install mercure hub to enable realtime commnication
-install Mercure-hub to get realtime communication between the clients and the server
- [Install Mercure hub](https://github.com/H2-invent/jitsi-admin/wiki/Install-Mercure-hub-for-realtime-communication-(SSE)----This-is-necessary-for-the-new-lobby-function)
+### 3.2 Install Websocket
+install the websocket get realtime communication between the clients and the server
+ [Install Websocket](https://github.com/H2-invent/jitsi-admin/wiki/Websocket-installation)
 
 ## 4. install vendor files with composer
 In the next step you have to install all vendor files using composer
@@ -63,10 +63,7 @@ Create the database schema via the SSH console using one of the following comman
 
 To do this, run the command in the SSH console on the server. If the mySQL data is correctly created in the .env.local the database schema will be created.
 ````
-php bin/console doctrine:schema:create
-php bin/console doctrine:schema:update --force
-php bin/console doctrine:mig:mig  --> this will lead to an error but it is okay
-php bin/console doctrine:migrations:version --add --all
+php bin/console doctrine:mig:mig
 ````
 
 ## 6. NPM install and NPM run build
