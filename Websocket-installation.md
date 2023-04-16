@@ -62,9 +62,9 @@ systemctl restart jitsi-admin-websocket.service
 
 ## Set the websocket in the .env.local file of the jitsi-admin directory
 
-###> symfony/mercure-bundle ###
+
 MERCURE_URL=http://localhost:3000/.well-known/mercure
 MERCURE_PUBLIC_URL=<yourdomain>
 MERCURE_JWT_SECRET=MY_SECRET #Set here the Secret as in the systemd file
-###< symfony/mercure-bundle ###
+
 
