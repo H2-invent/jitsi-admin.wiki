@@ -1,11 +1,20 @@
 ## 1. Download or Git Clone
+Install all needed dependencies
+```
+sudo apt install nginx nginx-extras curl php php-{fpm,common,cli,ldap,curl,mbstring,json,gd,mysqli,xml,fileinfo,fileinfo,ctype,zip,intl,mysql,sqlite3}
+```
+Go into /var/www/html
+```
+cd /var/www/html
+```
 Download the documents as a .ZIP archive to your local PC or directly to the server via SSH using Git Clone.
 
 Unzip the ZIP archive to the desired location and continue the installation via the server (SSH) console.
 
 All SRC and template files are included in this archive. The database must be created and set up separately later.
 
-## 2. create database
+## 2. create database ore use sqlite 
+The default databse is a sqlite
 Create an empty mySQL database. The mySQL user must have all rights for this database. The mySQL user must be entered in the .env.local.
 
 ## 3. Create .env.local
