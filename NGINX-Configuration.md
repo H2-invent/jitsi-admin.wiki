@@ -11,9 +11,11 @@ Sample config for your nginx webserver
 ```
 #/etc/nginx/sites-enabled/jitsi-admin.con
 upstream jitsi-admin {
-server unix:/var/run/php8.2-fpm.sock;
+    server unix:/var/run/php8.2-fpm.sock;
 }
-
+upstream keycloak {
+    server 127.0.0.1:8080;
+}
 
 
 server {
@@ -83,5 +85,23 @@ location /.well-known/mercure {
     proxy_connect_timeout 600;
     proxy_send_timeout 600;
 }
+
+location /realms{
+    gzip off;
+    client_max_body_size 256M;
+    proxy_read_timeout 360;
+    proxy_buffer_size 128k;
+    proxy_buffers 4 256k;
+    proxy_busy_buffers_size 256k;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Frame-Options SAMEORIGIN;
+    proxy_pass http://keycloak/;
+}
+
 }
 ```
