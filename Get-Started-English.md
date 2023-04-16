@@ -84,7 +84,7 @@ npm run build
 ## 7. start setup pipeline
 After the setup is complete, run the pipeline to create missing folders and adjust permissions. It is important that the cache and log folders have the correct permissions of the Apache user, because Symfony has to write to these folders.
 ````
-bash BranchPipeline.sh
+bash install.sh
 ````
 ## 9. Create Cron jobs
 some tasks have to done in regular intervalls. To enable the cronjob add thi command to you ctrontab:
