@@ -1,4 +1,4 @@
-# We higly suggest ngin Webserver to run the jitsi-admin
+# We higly suggest nginx Webserver to run the jitsi-admin
 
 This only works with latest Ubuntu where PHP8.2 ist already in the repo
 ```
