@@ -1,4 +1,4 @@
-## Recomondations:
+## Prerequisites:
 * Keycloak SSO Server (If you don`t know what a keycloak is, I would recomend you to install the docker version [Docker Installation](https://github.com/H2-invent/jitsi-admin/wiki/Install-jitsi-admin-in-docker) )
   * Realm, URL, Client ID, Client Secret
 * MYSQL Database
@@ -6,16 +6,19 @@
 
 ## 1. Download or Git Clone
 
-Go into /var/www/html
+Go into /var
 ```
 cd /var
-mkdir wwww
+mkdir www
 cd www
 ```
 Download the documents as a .ZIP archive to your local PC or directly to the server via SSH using Git Clone to clone the repo.
-`sudo wget https://github.com/H2-invent/jitsi-admin/archive/refs/heads/master.zip`
-`unzip jitsi-admin-master.zip`
-`mv jitsi-admin-master jitsi-admin`
+````bash
+sudo wget https://github.com/H2-invent/jitsi-admin/archive/refs/heads/master.zip
+unzip jitsi-admin-master.zip
+mv jitsi-admin-master jitsi-admin
+cd jitsi-admin
+````
 
 Unzip the ZIP archive to the desired location and continue the installation via the server (SSH) console.
 
