@@ -75,7 +75,7 @@ Now you are going to be asked for a lot informations.
 * Enter you SMTP credentials
 
 Hin enter and wait. 
-After some minutes just go to the browser and enter **https://<yourDomain>** and your jitsi-admin is up.
+After some minutes just go to the browser and enter **https://yourDomain.com** and your jitsi-admin is up.
 
 ### I want to harden my keycloak
 
@@ -85,7 +85,7 @@ Here you can now set up you keycloak as wished.
 
 
 ### I want to see the traefik Services:
-Go to http/s://traefik.<yourDomain>
+Go to http/s://traefik.yourDomain.com
 
 ## Restriction
 * Not working behind reverse Proxy. 
