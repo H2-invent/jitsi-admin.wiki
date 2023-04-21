@@ -44,7 +44,7 @@ docker-compose -v
 ```
 
 start the installer with 
-`bash installDocker.sh`
+`sudo bash installDocker.sh`
 Now you are going to be asked for a lot informations.
 
 ![installDocker](https://user-images.githubusercontent.com/22790152/162160897-4f08a419-3770-4f0b-b15a-bfcd3eb76da4.PNG)
@@ -54,7 +54,7 @@ Now you are going to be asked for a lot informations.
 * Then enter the local url you want to use to enter the application.
 * Enter you SMTP credentials
 
-Hin enter and wait. After some minutes just go to the browser and enter **http://<yourDomain>** and your jitsi-admin is up.
+Hit enter and wait. After some minutes just go to the browser and enter **http://<yourDomain>** and your jitsi-admin is up.
 
 ### Install with Letsencrypt
 ##### Prerequisites
