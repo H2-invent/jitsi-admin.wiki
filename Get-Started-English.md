@@ -11,7 +11,7 @@ wget https://github.com/H2-invent/jitsi-admin/raw/master/install.sh
 sudo bash install.sh
 ```
 > **Attention Database**
-> If you don't have an external database then select "I don't have a database" and the installer is doing everything for you. Don't create a database by yourself on localhost
+> If you don't have an external database then select "I don't have a database" and the installer is doing everything for you. Don't create a database  on localhost by yourself
 
 ## 3. SSL Protection
 Follow this instructions to anable SSL for your jitsi-admin
