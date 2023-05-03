@@ -10,6 +10,9 @@ cd ~
 wget https://github.com/H2-invent/jitsi-admin/raw/master/install.sh
 sudo bash install.sh
 ```
+> **Attention Database**
+> If you don't have an external database then select "I don't have a database" and the installer is doing everything for you. Don't create a database by yourself on localhost
+
 ## 3. SSL Protection
 Follow this instructions to anable SSL for your jitsi-admin
 https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-22-04
