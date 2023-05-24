@@ -21,7 +21,7 @@ Clone this repo in your directory.
 We suggest to clone it into a persistant directory.
 
 ```
-cd /var/www
+cd ~
 git clone https://github.com/H2-invent/jitsi-admin.git
 cd jitsi-admin
 ```
@@ -33,12 +33,14 @@ From here you can decide if you want to use the jitsi-admin only for local testi
 ##### Prerequisites
 * unused port 80
 * Docker and docker compose installed
+  * Docker for Ubuntu: https://docs.docker.com/engine/install/ubuntu/
+  * Docker for Debian: https://docs.docker.com/engine/install/debian/
 * sed installed
 * Debian 10 or comparable
 * Docker engine version > 19.03.0 [Docker Version check](https://docs.docker.com/compose/compose-file/compose-versioning/#compatibility-matrix)
 * Tested with docker-compose version 2.4 and 2.7 
 ```
-curl -SL https://github.com/docker/compose/releases/download/v2.7.0/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
+wget https://github.com/docker/compose/releases/download/v2.7.0/docker-compose-linux-x86_64 -O /usr/local/bin/docker-compose
 chmod +x  /usr/local/bin/docker-compose
 docker-compose -v
 ```
