@@ -40,8 +40,8 @@ From here you can decide if you want to use the jitsi-admin only for local testi
 * Docker engine version > 19.03.0 [Docker Version check](https://docs.docker.com/compose/compose-file/compose-versioning/#compatibility-matrix)
 * Tested with docker-compose version 2.4 and 2.7 
 ```
-wget https://github.com/docker/compose/releases/download/v2.7.0/docker-compose-linux-x86_64 -O /usr/local/bin/docker-compose
-chmod +x  /usr/local/bin/docker-compose
+sudo wget https://github.com/docker/compose/releases/download/v2.7.0/docker-compose-linux-x86_64 -O /usr/local/bin/docker-compose
+sudo chmod +x  /usr/local/bin/docker-compose
 docker-compose -v
 ```
 
