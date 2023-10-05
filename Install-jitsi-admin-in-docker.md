@@ -90,7 +90,7 @@ Here you can now set up you keycloak as wished.
 Go to http/s://traefik.yourDomain.com
 
 ## Restriction
-* Not working behind reverse Proxy. 
+* Behind a reverse proxy please make sure you redirect all requests correcly to the jitsi-admin installation. TLS-Encyrption mybe a little bit difficult but it is in your hand if the reverse proxy or the jitsi-admin is the TLS Endpoint.
 
 
 ## Troubleshoooting
