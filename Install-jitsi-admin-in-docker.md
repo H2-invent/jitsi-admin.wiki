@@ -15,6 +15,11 @@ first we started just with an apache server. Then the keycloak came to make auth
 Now we added mercure rocks hub to enable real time communication.
 This all leads to a bigger complexity. To make the installation as easy as before, we created a new docker installer.
 
+### Jitsi admin main application docker image
+#### Main jitsi admin appplication
+https://hub.docker.com/r/h2invent/jitsi-admin-main
+#### Jitsi admin websocket application docker image
+https://hub.docker.com/r/h2invent/jitsi-admin-websocket
 
 ### Installation
 Clone this repo in your directory.
