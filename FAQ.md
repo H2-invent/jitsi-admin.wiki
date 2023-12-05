@@ -2,15 +2,11 @@ Q: How do I transfer a conference to another user within the participant panel?
 
 A: To transfer a conference to another user, follow these steps:
 
-Participant Panel Access: Access the participant panel within the conference platform.
-
-Verify Moderator Status: Ensure that the user you wish to transfer the conference to has been promoted to a moderator within the conference.
-
-Account on Jitsi-Admin Platform: The new owner or recipient of the conference must possess an account on the Jitsi-Admin platform.
-
-Transfer Process: Once the above prerequisites are met, locate and select the "Transfer Conference" button within the participant panel.
-
-Release Conference: Upon clicking the "Transfer Conference" button, the conference will be transferd to the new owner 
+* Participant Panel Access: Access the participant panel within the conference platform.
+* Verify Moderator Status: Ensure that the user you wish to transfer the conference to has been promoted to a moderator within the conference.
+* Account on Jitsi-Admin Platform: The new owner or recipient of the conference must possess an account on the Jitsi-Admin platform.
+* Transfer Process: Once the above prerequisites are met, locate and select the "Transfer Conference" button within the participant panel.
+* Release Conference: Upon clicking the "Transfer Conference" button, the conference will be transferd to the new owner 
 ![image](https://github.com/H2-invent/jitsi-admin/assets/22790152/728521c7-b16a-4160-adaf-6c0b4edec416)
 
 
