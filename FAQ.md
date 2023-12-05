@@ -1,36 +1,50 @@
-1. First try if the database schema is correct `doc:sche:up`
-2. `cache:clear`
+Q: How do I transfer a conference to another user within the participant panel?
 
-### The Add new room button opens a modal, but the room is not saved correctly, and the background grid is only half the size.
-__solution:__ Check the .env.local and check the swiftmailer part. the Transport has to be set, and the encryption must be valid. The Error is logged in the logfile, so check this file.
+A: To transfer a conference to another user, follow these steps:
 
-### TOO_MANY_REDIRECTS Error
-1. Make sure the db schema is up to date
-2. check if the ENv-Variable: `strict_allow_user_creation ` is set to 1
+Participant Panel Access: Access the participant panel within the conference platform.
 
-### Jitsi-admin shows ERR_BLOCKED_BY_RESPONSE after clicking "start in browser"
+Verify Moderator Status: Ensure that the user you wish to transfer the conference to has been promoted to a moderator within the conference.
+
+Account on Jitsi-Admin Platform: The new owner or recipient of the conference must possess an account on the Jitsi-Admin platform.
+
+Transfer Process: Once the above prerequisites are met, locate and select the "Transfer Conference" button within the participant panel.
+
+Release Conference: Upon clicking the "Transfer Conference" button, the conference will be transferd to the new owner 
+![image](https://github.com/H2-invent/jitsi-admin/assets/22790152/728521c7-b16a-4160-adaf-6c0b4edec416)
 
 
-If your browser shows the following screen. Congratulations you realy understood the security, but in the __jitsi-admin > v0.72.0__ we use the jitsi-iframe api. So pleas add the jitsi-admin as frame-ancestor in your nginx config.[ See here how to fix this issue](https://github.com/H2-invent/jitsi-admin/wiki/Add-jitsi-admin-to-an-allowed-frame-ancestor) or disable the iframe function.
+### Frequently Asked Questions (FAQ)
 
-#### your browser looks like this
+---
 
-<img src="https://user-images.githubusercontent.com/22790152/159730303-ab6e4657-d123-4896-9f15-c3e742df0de4.png" width="500" height="auto">
+#### **Q: I clicked on the "Add new room" button, but the room isn't saved correctly, and the background grid appears half-sized. What should I do?**
+**Solution:** 
+- Check the `.env.local` file and verify the settings, especially the Swiftmailer configuration. Ensure the Transport settings are correctly defined, and the encryption method is valid. Log errors can be found in the logfile, so review this file for any related issues.
 
-#### Click the setting button
+---
 
-<img src="https://user-images.githubusercontent.com/22790152/159731229-98a91c1b-05c8-4406-bb4e-d69cf80c857c.png" width="500" height="auto">
+#### **Q: I'm encountering a "TOO_MANY_REDIRECTS" error. How can I resolve this?**
+**Solution:**
+1. Confirm that the database schema is up to date.
+2. Check the environment variable `strict_allow_user_creation` and ensure it's set to `1`.
 
-#### click the edit button to edit the server settings
+---
 
-<img src="https://user-images.githubusercontent.com/22790152/159731131-f329dd35-57c4-41de-be08-b87d790a8efa.png" width="500" height="auto">
+#### **Q: After clicking "start in browser" in Jitsi-admin, I'm seeing an ERR_BLOCKED_BY_RESPONSE message. What should I do?**
+**Solution:**
+- If your browser displays this error, it indicates enhanced security. In the `jitsi-admin > v0.72.0`, the Jitsi-iframe API is used. Add the `jitsi-admin` as a frame-ancestor in your nginx configuration. Refer to [this guide](https://github.com/H2-invent/jitsi-admin/wiki/Add-jitsi-admin-to-an-allowed-frame-ancestor) for instructions on fixing this issue. Alternatively, you can disable the iframe function.
 
-#### Test if you can open the page correctly by click the button.
+#### Visual Guide:
 
-<img src="https://user-images.githubusercontent.com/22790152/159731754-8a4f6bed-0528-4609-9c06-a96c8629ab73.png" width="500" height="auto">
+![Browser Error](https://user-images.githubusercontent.com/22790152/159730303-ab6e4657-d123-4896-9f15-c3e742df0de4.png "Browser Error")
 
-#### If the page is showing the error which is shown in picture 1 then activate the checkbox. 
+![Settings Button](https://user-images.githubusercontent.com/22790152/159731229-98a91c1b-05c8-4406-bb4e-d69cf80c857c.png"Settings Button")
 
-<img src="https://user-images.githubusercontent.com/22790152/159731364-4a230217-3e65-45c2-a487-b3486f007773.png" width="500" height="auto">
+![Edit Server Settings](https://user-images.githubusercontent.com/22790152/159731131-f329dd35-57c4-41de-be08-b87d790a8efa.png"Edit Server Settings")
+
+![Test Page](https://user-images.githubusercontent.com/22790152/159731754-8a4f6bed-0528-4609-9c06-a96c8629ab73.png "Test Page")
+
+![Checkbox Activation](https://user-images.githubusercontent.com/22790152/159731364-4a230217-3e65-45c2-a487-b3486f007773.png "Checkbox Activation")
 
 
