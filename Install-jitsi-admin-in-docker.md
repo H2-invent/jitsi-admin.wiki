@@ -37,21 +37,14 @@ From here you can decide if you want to use the jitsi-admin only for local testi
 #### Install local Jitsi-admin
 ##### Prerequisites
 * unused port 80
-* Docker and docker compose installed
-  * Docker for Ubuntu: https://docs.docker.com/engine/install/ubuntu/
-  * Docker for Debian: https://docs.docker.com/engine/install/debian/
-* sed installed
-* Debian 10 or comparable
-* Docker engine version > 19.03.0 [Docker Version check](https://docs.docker.com/compose/compose-file/compose-versioning/#compatibility-matrix)
-* Tested with docker-compose version 2.4 and 2.7 
-```
-sudo wget https://github.com/docker/compose/releases/download/v2.7.0/docker-compose-linux-x86_64 -O /usr/local/bin/docker-compose
-sudo chmod +x  /usr/local/bin/docker-compose
-docker-compose -v
-```
+
 
 start the installer with 
-`sudo bash installDocker.sh`
+### For Debian
+`sudo bash installDockerDebian.sh`
+### For Ubuntu
+`sudo bash installDockerUbuntu.sh`
+
 Now you are going to be asked for a lot informations.
 
 ![installDocker](https://user-images.githubusercontent.com/22790152/162160897-4f08a419-3770-4f0b-b15a-bfcd3eb76da4.PNG)
