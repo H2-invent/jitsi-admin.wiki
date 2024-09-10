@@ -6,13 +6,19 @@
 you need at least a group to connect servers to
 
 you need a group for admins which are alloed to creat new servers on the jitsi-admin
+![image](https://github.com/user-attachments/assets/2b4f1105-9d0a-48e1-8865-3ce5591dbf86)
 
-![new Group](https://user-images.githubusercontent.com/22790152/111772206-e56fe480-88ac-11eb-872e-8141337d95a8.png)
+Add now add Users to the group which you just have created. By selecting the group and then add the users in the tab members
 
 ### Create new group mapper
-![Create group mapper](https://user-images.githubusercontent.com/22790152/111772204-e4d74e00-88ac-11eb-948f-e1d6e5db51a7.png)
 
-Add now Users to the group which you just have created
+![image](https://github.com/user-attachments/assets/c5fa6d3c-f3da-4e2d-872e-69727f6619d0)
+![image](https://github.com/user-attachments/assets/b140cee4-fcfd-4787-a230-c48d049192a5)
+![image](https://github.com/user-attachments/assets/2b14ed9c-de70-4e24-b6e2-d8ec00be73cc)
+![image](https://github.com/user-attachments/assets/8c55c1d1-82d6-465b-b054-4431582c794f)
+![image](https://github.com/user-attachments/assets/ef0b216f-62a0-44c2-b28e-192c19050d71)
+![image](https://github.com/user-attachments/assets/f044f3db-4b4c-4c7c-9520-72a76ac8482b)
+
 
 
 ### select if you want to allow that all users can create new server or only the admins
@@ -24,11 +30,7 @@ laf_keycloakGroupToCreateServer=/admin
 laf_administratorEmail=myAdmin@localhost.de
 
 ## Connect usergroup with a server
-### select the serverId for the server you want to connect with a keycloak group
-The ServerId you can find in the database or when you hover over the server setting in the url
-
-start up a console in the jitsi-admin director and type:
-`php bin/console app:connectServerAndGroups <serverId> <keycloakGroup>`
+in the GUI after creating a server you can add in the extra options keycloak groups or email domains which are allowed to use the server.
 
 
 a keycloakgroup looks like this: __/all__
@@ -36,10 +38,7 @@ a keycloakgroup looks like this: __/all__
 if you use windows, you need to put an leading slash infront of the group so it looks like this :__//all__
 
 ### remove ServerId from a keycloakgroup
-The ServerId you can find in the database or when you hover over the server setting in the url
-
-start up a console in the jitsi-admin director and type:
-`php bin/console app:removeServerAndGroups <serverId> <keycloakGroup>`
+You can remove a keycloakgroup or domain which is allowed to use the server directly from the GUI by pressing the trash
 
 
 a keycloakgroup looks like this: __/all__
