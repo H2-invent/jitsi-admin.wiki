@@ -1,4 +1,8 @@
 # Installation von Jitsi Admin
+
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.0%20adopted-ff69b4.svg)](code_of_conduct.md)
+[![Crowdin](https://badges.crowdin.net/jitsi-admin/localized.svg)](https://crowdin.com/project/jitsi-admin)
+
 Dieser Leitfaden beschreibt die Schritte zur Installation des Jitsi Admin mit Docker und Docker-Compose. Der einfachste Weg, Jitsi Admin zu installieren, ist die Verwendung der vorkonfigurierten Dockerimages und der mitgelieferten Konfigurationsdateien. Der Composer wird die Anwendung zusammen mit einem __Treafik Load Balancer__, __MySQL Database__ und __Keycloak__ einrichten. Bitte führen Sie die folgenden Schritte als root-Benutzer durch.
 ```sh
 su root
