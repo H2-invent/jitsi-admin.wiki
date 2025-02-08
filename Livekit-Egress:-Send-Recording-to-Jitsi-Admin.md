@@ -14,6 +14,19 @@ chmod -R 777 /opt/livekit-egress
 Starting the Livekit Egress Container: More Information about the Docker Contaiener for Livekit Egress can be found here [Livekit Egress Docs](https://docs.livekit.io/home/self-hosting/egress/#running-locally).
 
 ```
+# cat /opt/livekit-egress/config.yaml
+log_level: debug
+api_key: <your-api-key>
+api_secret: <your-api-secret>
+ws_url: ws://<host ip address of the livekit server>:7880
+insecure: true
+redis:
+  address: <host ip address of the redis server>:6379
+```
+
+Start the docker container with the new livekit-egress configuration
+
+```
 docker run -d \
   --restart always \
   -e EGRESS_CONFIG_FILE=/out/config.yaml \
