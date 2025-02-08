@@ -15,6 +15,11 @@ The Jitsi Admin platform is open source available on GitHub https://github.com/H
 * [Install with Docker is suggested](https://github.com/H2-invent/jitsi-admin/wiki/Install-jitsi-admin-in-docker)
 * [Instructions for creating a conference ](https://meetling.de/tutorials/videokonferenz-erstellen/)
 
+## Livekit WebRTC Server
+In order to use Jitsi Admin together with Livekit, you can deploy a server via Docker or on any Linux VM
+* [Livekit Server](https://github.com/H2-invent/jitsi-admin/wiki/Livekit-Server)
+* [Livekit Recording](https://github.com/H2-invent/jitsi-admin/wiki/Livekit-Egress:-Send-Recording-to-Jitsi-Admin)
+
 ## Jitsi Meet JWT Configuration:
 In order for Jitsi Meet and Jitsi Admin to be set up with the JWT token the following procedure must be followed:
 
@@ -36,6 +41,11 @@ Die Plattform Jitsi Admin ist Open Source auf GitHub https://github.com/H2-inven
 * [Livekit Recording (English)](https://github.com/H2-invent/jitsi-admin/wiki/Livekit-Egress:-Send-Recording-to-Jitsi-Admin)
 * [Installation mit Docker (English)](https://github.com/H2-invent/jitsi-admin/wiki/Install-jitsi-admin-in-docker)
 * [Anleitung zum erstellen einer Konferenz ](https://meetling.de/tutorials/videokonferenz-erstellen/)
+
+## Livekit WebRTC Server
+Jitsi Admin kann zusammen mit Livekit WebRTC verwendet werden. Dieses WebRTC Backend bietet bessere Performance und ist weniger Komplex und einfacher zu betreiben:
+* [Livekit Server](https://github.com/H2-invent/jitsi-admin/wiki/Livekit-Server)
+* [Livekit Recording](https://github.com/H2-invent/jitsi-admin/wiki/Livekit-Egress:-Send-Recording-to-Jitsi-Admin)
 
 ## Jitsi Meet JWT Konfiguration:
 Damit Jitsi Meet und Jitsi Admin mit dem JWT Token eingerichtet werden können muss folgendermaßen vorgangen werden:
