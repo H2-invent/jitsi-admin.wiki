@@ -11,3 +11,5 @@ You do not need separate SSL certificates for this set up, we will provision the
 
 If desired, the generator can also assist with setting up LiveKit [Ingress](https://docs.livekit.io/home/ingress/overview/) and [Egress](https://docs.livekit.io/home/egress/overview/). This gives you the ability to ingest media from other sources, as well as enabling recording capabilities.
 
+The Livekit Configuration can be found on there documentation: [Livekit Configuriaton Container](https://docs.livekit.io/home/self-hosting/vm/)
+
