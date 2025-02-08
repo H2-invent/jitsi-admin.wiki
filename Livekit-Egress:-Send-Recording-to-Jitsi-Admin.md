@@ -13,6 +13,7 @@ chmod -R 777 /opt/livekit-egress
 
 Starting the Livekit Egress Container: More Information about the Docker Contaiener for Livekit Egress can be found here [Livekit Egress Docs](https://docs.livekit.io/home/self-hosting/egress/#running-locally).
 
+Create the Livekit-Egress configuration:
 ```
 # cat /opt/livekit-egress/config.yaml
 log_level: debug
@@ -24,8 +25,7 @@ redis:
   address: <host ip address of the redis server>:6379
 ```
 
-Start the docker container with the new livekit-egress configuration
-
+Start the docker container with the new livekit-egress configuration:
 ```
 docker run -d \
   --restart always \
@@ -40,11 +40,18 @@ The file of the Livekit Egress is stored at **/opt/livekit-egress**. Hence, we n
 
 **This container is using the inotify service in linux, to monitor the /out directory for new files. You should create other scripts to clean this directory after the file has been uploaded to Jitsi Admin or add more disk space.**
 
+Pull the latest docker image of the uploader:
+```
+docker pull \
+  git.h2-invent.com/meetling/livekit-egress-uploader:latest
+```
+
+Start the uploader container:
 ```
 docker run -d \
   --restart always \
   -e UPLOAD_URL=<your-jitsi-admin-url-with-http(s)> \
   -e CHUNK_SIZE=15728640 \
   -v /opt/livekit-egress:/out \
-  git.h2-invent.com/meetling/livekit-egress-uploader
+  git.h2-invent.com/meetling/livekit-egress-uploader:latest
 ```
