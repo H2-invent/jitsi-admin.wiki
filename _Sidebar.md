@@ -1,4 +1,5 @@
-* [Home](https://github.com/H2-invent/jitsi-admin/wiki)
+* [Get Started(EN)](https://github.com/H2-invent/jitsi-admin/wiki/Get-Started-English)
+* [Get Started(DE)](https://github.com/H2-invent/jitsi-admin/wiki/Get-Started-Deutsch)
 * [Get Started with Docker](https://github.com/H2-invent/jitsi-admin/wiki/Install-jitsi-admin-in-docker)
 * [API Documentation](https://github.com/H2-invent/jitsi-admin/wiki/API-Endpoints)
 * [FAQ](https://github.com/H2-invent/jitsi-admin/wiki/FAQ)
