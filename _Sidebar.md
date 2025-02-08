@@ -2,4 +2,5 @@
 * [Get Started with Docker](https://github.com/H2-invent/jitsi-admin/wiki/Install-jitsi-admin-in-docker)
 * [API Documentation](https://github.com/H2-invent/jitsi-admin/wiki/API-Endpoints)
 * [FAQ](https://github.com/H2-invent/jitsi-admin/wiki/FAQ)
+* [Livekit Egress](https://github.com/H2-invent/jitsi-admin/wiki/Livekit-Egress:-Send-Recording-to-Jitsi-Admin)
 * [iCAL into Outlook](https://github.com/H2-invent/jitsi-admin/wiki/Add-iCal-Link-to-your-personal-calendar-like-Outlook,-Gmail-etc.-(German))
