@@ -36,6 +36,40 @@ http://localhost:8000/api/v1/info/57d4d52d3c1f38c28e9f101f031a631f
 ```   
 </details>
 
+### Kommende Konferenzen abrufen
+
+
+<details>
+ <summary><code>GET</code> <code><b>/api/v1/server/getRooms</b></code></summary>
+
+> | name              |  type     | data type                 | description                               |
+> |-------------------|-----------|---------------------------|-------------------------------------------|
+> | `apiKey (Header)` |  required | string                    | API Key of the one server                 |
+> | `minutes`         |  required | int                       | Minutes where the conferences will start  |
+minutes
+
+##### Example:
+```  
+http://localhost:8000/api/v1/server/getRooms
+  ?minutes=15
+```
+
+#### Response
+```json  
+{
+  "server_id": "id",
+  "success": true,
+  "error": false,
+  "room_ids": 
+    [
+      "roomUID1",
+      "roomUID2",
+      "roomUIDn"
+    ]
+}
+```
+</details>
+
 ------------------------------------------------------------------------------------------
 
 ### Konferenz erstellen
@@ -191,6 +225,39 @@ http://localhost:8000/api/v1/user
   "uid": "57d4d52d3c1f38c28e9f101f031a631f",
   "user": "test@local.desd",
   "text": "Teilnehmer test@local.desd erfolgreich gelöscht"
+}
+```
+</details>
+
+------------------------------------------------------------------------------------------
+
+### Server erstellen
+
+<details>
+ <summary><code>POST</code> <code><b>/api/v1/server/create</b></code></summary>
+
+For this endpoint, a server must be taged with isAllowedToCloneForAutoscale in the database and the API Key, which is used for the creation must be one of the servers.
+
+> | name              |  type     | data type                 | description                            |
+> |-------------------|-----------|---------------------------|----------------------------------------|
+> | `name`            |  required | string                    | Name of the new Server                 |
+> | `app_id`          |  required | string                    | App_ID of the new Server               |
+> | `app_secret`      |  required | string                    | App_Secret of the new Server           |
+
+##### Example:
+```
+http://localhost:8000/api/v1/server/create
+  ?name=meinNeuerServer
+  &app_id=1234
+  &app_secret=verysecret
+```
+
+#### Response
+```json
+{
+  "server_id": "string",
+  "sucess": true,
+  "error": false
 }
 ```
 </details>
