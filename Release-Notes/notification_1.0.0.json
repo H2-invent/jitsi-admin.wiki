@@ -1,7 +1,7 @@
   {
     "text": "A new Release of Jitsi Admin has been installed.<br>
       Checkout more information about this release in the 
-      <a href='https://raw.githubusercontent.com/wiki/H2-invent/jitsi-admin.wiki/Release-Notes/Release_Note_1.0.0.md'>
+      <a href='https://github.com/H2-invent/jitsi-admin/releases/tag/1.0.0'>
       Release Notes
       </a>",
     "head": "New Release 1.0.0 installed",
