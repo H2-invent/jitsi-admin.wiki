@@ -1,0 +1,11 @@
+  {
+    "text": "A new Release of Jitsi Admin has been installed.<br>
+      Checkout more information about this release in the 
+      <a href='https://raw.githubusercontent.com/wiki/H2-invent/jitsi-admin.wiki/Release-Notes/Release_Note_1.2.12-3.md'>
+      Release Notes
+      </a>",
+    "head": "New Release 1.2.12-3 installed",
+    "type": "info",
+    "identifier": "1.2.12-3"
+  }
+]
