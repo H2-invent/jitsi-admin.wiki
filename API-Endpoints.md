@@ -149,6 +149,9 @@ http://localhost:8000/api/v1/room
 <details>
  <summary><code>POST</code> <code><b>/api/v1/room/move</b></code></summary>
 
+**Important:**
+The original and new server must have the same API Key. It is best to use this API after you have used the server clone API to add a new server
+
 #### Request
 > | name              |  type     | data type                 | description                         |
 > |-------------------|-----------|---------------------------|-------------------------------------|
