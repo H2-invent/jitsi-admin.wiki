@@ -147,7 +147,7 @@ http://localhost:8000/api/v1/room
 ### Konferenz bearbeiten - Server wechseln
 
 <details>
- <summary><code>POST</code> <code><b>/api/v1/move/room</b></code></summary>
+ <summary><code>POST</code> <code><b>/api/v1/room/move</b></code></summary>
 
 #### Request
 > | name              |  type     | data type                 | description                         |
