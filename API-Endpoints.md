@@ -157,7 +157,7 @@ http://localhost:8000/api/v1/room
 
 ##### Example:
 ```  
-http://localhost:8000/api/v1/move/room
+http://localhost:8000/api/v1/room/move
   ?uid=57d4d52d3c1f38c28e9f101f031a631f
   &serverId=12
 ```
