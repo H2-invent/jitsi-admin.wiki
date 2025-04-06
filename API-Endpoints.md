@@ -166,8 +166,7 @@ http://localhost:8000/api/v1/move/room
 ```json  
 {
   "error": false,
-  "uid": "57d4d52d3c1f38c28e9f101f031a631f",
-  "text": "Meeting erfolgreich geändert"
+  "message": "Room moved"
 }
 ```
 </details>
