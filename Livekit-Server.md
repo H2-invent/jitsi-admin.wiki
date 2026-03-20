@@ -66,27 +66,26 @@ apt-get install -y caddy
 
 Fügen Sie die folgende Caddy-Konfiguration hinzu, um den Reverse-Proxy und die SSL-Erstellung zu aktivieren. Die Systemd-Konfiguration muss in /etc/systemd/system/caddy-server.service platziert werden:
 
-```ini
-[Unit]
-Description=Livekit-Server by H2 invent
-After=syslog.target network.target
+```conf
+# /etc/caddy/Caddyfile
 
-[Service]
-Type=simple
-User=root
-Group=root
-ExecStart=caddy reverse-proxy --to 127.0.0.1:7880
-Restart=always
+domain1.com {
+    tls /etc/ssl/wildcard/cert.pem /etc/ssl/wildcard/key.pem
 
-[Install]
-WantedBy=multi-user.target
+    reverse_proxy 127.0.0.1:8000
+}
+
+domain2.com {
+    tls /etc/ssl/wildcard/cert.pem /etc/ssl/wildcard/key.pem
+
+    reverse_proxy 127.0.0.1:31000
+}
 ```
+
 
 Starten Sie den Caddy-Server neu:
 ```bash
-systemctl daemon-reload
-systemctl start caddy-server
-systemctl enable caddy-server
+systemctl restart caddy
 ```
 
 3. LiveKit-Binary von GitHub herunterladen
