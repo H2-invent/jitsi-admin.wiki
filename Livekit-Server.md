@@ -72,13 +72,13 @@ Fügen Sie die folgende Caddy-Konfiguration hinzu, um den Reverse-Proxy und die 
 domain1.com {
     tls /etc/ssl/wildcard/cert.pem /etc/ssl/wildcard/key.pem
 
-    reverse_proxy 127.0.0.1:8000
+    reverse_proxy 127.0.0.1:7880
 }
 
 domain2.com {
     tls /etc/ssl/wildcard/cert.pem /etc/ssl/wildcard/key.pem
 
-    reverse_proxy 127.0.0.1:31000
+    reverse_proxy 127.0.0.1:31101
 }
 ```
 
