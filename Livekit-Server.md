@@ -133,6 +133,10 @@ rtc:
   tcp_port: 7881
   use_external_ip: true
   udp_port: 7882-7892
+turn:
+  enabled: false
+keys:
+  meetling: meetling-1234
 ```
 
 Starten Sie den LiveKit-Server:
