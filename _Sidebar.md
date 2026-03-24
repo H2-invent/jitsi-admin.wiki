@@ -7,3 +7,4 @@
 * [API Documentation](https://github.com/H2-invent/jitsi-admin/wiki/API-Endpoints)
 * [FAQ](https://github.com/H2-invent/jitsi-admin/wiki/FAQ)
 * [iCAL into Outlook](https://github.com/H2-invent/jitsi-admin/wiki/Add-iCal-Link-to-your-personal-calendar-like-Outlook,-Gmail-etc.-(German))
+* [Create Initial import file](https://github.com/H2-invent/jitsi-admin/wiki/Initial-Import-file)
