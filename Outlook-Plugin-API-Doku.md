@@ -322,6 +322,8 @@ HTTP 200; Pfad und Titel sind illustrative Platzhalter:
   {
     "url": "https://jitsi-admin.example.test/example-room-link",
     "title": "example-generated-room-name"
+    "id": "23"
+
   }
 ]
 ```
