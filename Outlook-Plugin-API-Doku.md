@@ -334,6 +334,7 @@ Die Antwort ist ein **Array mit einem Objekt**.
 | --- | --- |
 | `url` | Generierter Link zur Raum-Startseite; unverändert verwenden |
 | `title` | Name des erzeugten Raums aus `getName()` |
+| `id` | ID der neuen Konferenz als Integer` |
 
 Die tatsächliche URL-Struktur hängt von der Routendefinition und dem URL-Service ab. Sie darf nicht aus dem Beispiel abgeleitet werden. Separate Raum-IDs, UIDs oder unterschiedliche Moderator- und Teilnehmerlinks werden nicht zurückgegeben.
 
