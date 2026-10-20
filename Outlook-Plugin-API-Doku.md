@@ -4,7 +4,7 @@ Stand: 20. Oktober 2026
 
 Die API stellt ein Zugriffstoken für einen angemeldeten Benutzer bereit, listet dessen verfügbare Konferenzserver auf, erstellt Konferenzräume und widerruft das Zugriffstoken.
 
-Diese Dokumentation beschreibt den bereitgestellten Controller einschließlich des tokenbasierten Logout-Endpunkts und der expliziten Fehlerantworten für fehlende Benutzer bei Login und Logout. Die Endpunkte wurden nicht live getestet. Vorgelagerte Authentifizierung, CORS-Regeln und weitere Anwendungskonfigurationen sind nicht Bestandteil des vorliegenden Codes.
+Diese Dokumentation beschreibt den bereitgestellten Controller mit festgelegten HTTP-Methoden, Bearer-Token im Authorization-Header und expliziten Fehlerantworten für fehlende Benutzer bei Login und Logout. Die Endpunkte wurden nicht live getestet. Vorgelagerte Authentifizierung, CORS-Regeln und weitere Anwendungskonfigurationen sind nicht Bestandteil des vorliegenden Codes.
 
 ## Basisadresse
 
@@ -18,14 +18,14 @@ Beispieladressen und Zugangsdaten in dieser Dokumentation sind Platzhalter.
 
 ## Endpunktübersicht
 
-| Endpunkt | Empfohlene HTTP-Methode | Zweck | Identifizierung im Controller |
+| Endpunkt | HTTP-Methode | Zweck | Identifizierung im Controller |
 | --- | --- | --- | --- |
 | `/login` | `GET` | Zugriffstoken abrufen oder erzeugen | Bereits authentifizierter Symfony-Benutzer |
-| `/logout` | `GET` | Zugriffstoken widerrufen | Header `Authorization` |
-| `/server` | `GET` | Verfügbare Server auflisten | Header `Authorization` |
-| `/createConference` | `POST` | Konferenzraum erstellen | Header `token`; zusätzlicher Symfony-Kontext für die Moderatorzuordnung |
+| `/logout` | `GET` | Zugriffstoken widerrufen | Header `Authorization: Bearer <token>` |
+| `/server` | `GET` | Verfügbare Server auflisten | Header `Authorization: Bearer <token>` |
+| `/createConference` | `POST` | Konferenzraum erstellen | Header `Authorization: Bearer <token>`; zusätzlicher Symfony-Kontext für die Moderatorzuordnung |
 
-**HTTP-Methoden:** Die Route-Attribute enthalten keine `methods`-Einschränkung. Die Methoden in der Tabelle sind eine empfohlene Aufrufkonvention, keine vom Controller erzwungene Beschränkung. Symfony-Routen akzeptieren standardmäßig beliebige HTTP-Methoden; vorgelagerte Regeln können dies einschränken. [1]
+**HTTP-Methoden:** Die Methoden in der Tabelle sind in den Route-Attributen über `methods` festgelegt. Sie sind Teil des API-Vertrags. [1] Login kann ein Token anlegen und Logout widerruft ein Token; beide Operationen werden in dieser Implementierung per GET aufgerufen.
 
 ## Authentifizierung
 
@@ -35,21 +35,17 @@ Beispieladressen und Zugangsdaten in dieser Dokumentation sind Platzhalter.
 
 ### Token übermitteln
 
-Für `/server` und `/logout`:
+Für `/logout`, `/server` und `/createConference` wird einheitlich der folgende Header verwendet:
 
 ```http
-Authorization: <token>
+Authorization: Bearer <token>
 ```
 
-Für `/createConference`:
+`<token>` ist der von `/login` zurückgegebene Tokenwert. Das Präfix `Bearer ` wird nur beim Senden ergänzt; das JSON-Feld `token` enthält es nicht. Der frühere separate Header `token` wird nicht mehr ausgewertet.
 
-```http
-token: <token>
-```
+Der Controller entfernt mit `substr($request->headers->get('Authorization'), 7)` die ersten sieben Zeichen und verwendet den verbleibenden Wert für die Benutzersuche. Er prüft dabei nicht, ob das entfernte Präfix tatsächlich `Bearer ` lautet. Clients müssen trotzdem das oben dokumentierte Format verwenden. Ein Token-Header setzt durch den gezeigten Controller allein keinen Symfony-Security-Benutzer.
 
-Der jeweilige Headerwert wird unmittelbar für die Suche nach dem Benutzer verwendet. **Kein `Bearer `-Präfix hinzufügen.** Ein Token-Header setzt durch den gezeigten Controller allein keinen Symfony-Security-Benutzer.
-
-Clients müssen einen nicht leeren Tokenwert übermitteln. Fehlende und leere Werte werden vom Controller derzeit nicht ausdrücklich zurückgewiesen; daraus ergibt sich keine Unterstützung anonymer Aufrufe.
+Clients müssen einen nicht leeren Tokenwert nach `Bearer ` übermitteln. Für fehlende Header, falsche Präfixe und leere Tokens gibt es keine ausdrückliche Eingabevalidierung. Eine bestimmte JSON-Fehlerantwort ist für solche Eingaben nicht zugesichert.
 
 Zusätzliche Zugangsvoraussetzungen durch Firewall oder andere Anwendungskomponenten sind nicht aus dem Controller ersichtlich.
 
@@ -86,7 +82,7 @@ Authentifizierungsfehler, Exceptions, Proxyfehler und Weiterleitungen können an
 ### Aufruf
 
 ```http
-POST /room/outlook/plugin/login HTTP/1.1
+GET /room/outlook/plugin/login HTTP/1.1
 Host: jitsi-admin.example.test
 Accept: application/json
 ```
@@ -139,23 +135,23 @@ Der Wortlaut einschließlich der Schreibweise `loged` entspricht der Implementie
 ### Aufruf
 
 ```http
-POST /room/outlook/plugin/logout HTTP/1.1
+GET /room/outlook/plugin/logout HTTP/1.1
 Host: jitsi-admin.example.test
 Accept: application/json
-Authorization: 0123456789abcdef0123456789abcdef
+Authorization: Bearer 0123456789abcdef0123456789abcdef
 ```
 
 ### Parameter
 
 | Name | Position | Anforderung |
 | --- | --- | --- |
-| `Authorization` | HTTP-Header | Gültiges, nicht leeres Plugin-Token ohne Bearer-Präfix |
+| `Authorization` | HTTP-Header | Format `Bearer <token>` mit gültigem, nicht leerem Plugin-Token |
 
 Keine Query- oder Body-Parameter erforderlich.
 
 ### Verhalten
 
-1. Der Benutzer wird anhand des Headerwerts in `outlookPluginToken` gesucht.
+1. Die ersten sieben Zeichen des Authorization-Headers werden entfernt; mit dem verbleibenden Tokenwert wird der Benutzer anhand von `outlookPluginToken` gesucht.
 2. Wird kein Benutzer gefunden, wird die unten dokumentierte Fehlerantwort zurückgegeben.
 3. Ist dessen Token truthy, wird es auf `null` gesetzt und die Änderung gespeichert.
 4. Der resultierende Tokenwert wird zurückgegeben.
@@ -197,14 +193,14 @@ Ein wiederholter Logout mit einem bereits widerrufenen Token führt ebenfalls zu
 GET /room/outlook/plugin/server HTTP/1.1
 Host: jitsi-admin.example.test
 Accept: application/json
-Authorization: 0123456789abcdef0123456789abcdef
+Authorization: Bearer 0123456789abcdef0123456789abcdef
 ```
 
 ### Parameter
 
 | Name | Position | Anforderung |
 | --- | --- | --- |
-| `Authorization` | HTTP-Header | Gültiges, nicht leeres Plugin-Token ohne Bearer-Präfix |
+| `Authorization` | HTTP-Header | Format `Bearer <token>` mit gültigem, nicht leerem Plugin-Token |
 
 Keine Query- oder Body-Parameter erforderlich.
 
@@ -260,7 +256,7 @@ POST /room/outlook/plugin/createConference HTTP/1.1
 Host: jitsi-admin.example.test
 Accept: application/json
 Content-Type: application/x-www-form-urlencoded
-token: 0123456789abcdef0123456789abcdef
+Authorization: Bearer 0123456789abcdef0123456789abcdef
 
 server_id=10
 ```
@@ -269,7 +265,7 @@ server_id=10
 
 | Name | Position | Anforderung |
 | --- | --- | --- |
-| `token` | HTTP-Header | Gültiges, nicht leeres Plugin-Token |
+| `Authorization` | HTTP-Header | Format `Bearer <token>` mit gültigem, nicht leerem Plugin-Token |
 | `server_id` | URL-kodiertes Formularfeld | ID eines für den Tokenbenutzer verfügbaren Servers |
 
 `server_id` wird mit `$request->get('server_id')` gelesen. Für POST-Aufrufe wird `application/x-www-form-urlencoded` empfohlen. Ein JSON-Body ist kein zugesicherter Request-Vertrag: Der Controller liest JSON nicht explizit über `toArray()` oder `getPayload()` ein. [2]
@@ -285,7 +281,7 @@ Der ausgewählte Server muss in der von `getServersFromUser($user)` gelieferten 
 ### Verhalten
 
 1. Server anhand von `server_id` laden.
-2. Benutzer anhand des Headers `token` laden.
+2. Die ersten sieben Zeichen des Authorization-Headers entfernen und den Benutzer anhand des verbleibenden Tokenwerts laden.
 3. Serverberechtigung des Tokenbenutzers prüfen.
 4. Einen neuen Raum mit einem generierten Namen anlegen.
 5. Den Symfony-Benutzer als Moderator setzen.
@@ -341,11 +337,11 @@ Diese API bietet keinen Endpunkt, um einen solchen Request anhand einer Request-
 
 1. Einen Benutzer über den vorgesehenen Anmeldeweg der Installation authentifizieren.
 2. Über `/login` dessen Token und Anzeigenamen abrufen.
-3. Über `/server` mit `Authorization: <token>` die verfügbaren Server laden.
+3. Über `/server` mit `Authorization: Bearer <token>` die verfügbaren Server laden.
 4. Einen Server auswählen.
-5. Über `/createConference` mit `token: <token>` und `server_id` einen Raum erstellen; dabei die zusätzliche Moderator-/Security-Anforderung beachten.
+5. Über `/createConference` mit `Authorization: Bearer <token>` und `server_id` einen Raum erstellen; dabei die zusätzliche Moderator-/Security-Anforderung beachten.
 6. Die zurückgegebene URL verwenden.
-7. Bei Bedarf das Token über `/logout` mit `Authorization: <token>` widerrufen.
+7. Bei Bedarf das Token über `/logout` mit `Authorization: Bearer <token>` widerrufen.
 
 Die API erstellt oder versendet keine Outlook-Termine. Sie nimmt keine Outlook-Teilnehmerlisten entgegen und synchronisiert keine Terminänderungen.
 
@@ -354,9 +350,8 @@ Die API erstellt oder versendet keine Outlook-Termine. Sie nimmt keine Outlook-T
 | Bereich | Aktueller Stand |
 | --- | --- |
 | Uneinheitliche Fehlermeldungen | Login verwendet `No user loged in`, Logout `No user loged found`; Serverliste und Konferenzerstellung verwenden bei fehlendem Tokenbenutzer `User not found`. |
-| Fehlende Token-Header | Werden als `null` an die Benutzersuche übergeben. Falls ein Benutzer mit Token `null` gefunden wird, kann die Methode diesen verwenden. Die tatsächliche Erreichbarkeit hängt von Daten und Firewall ab. |
+| Header-Validierung | Die ersten sieben Zeichen werden ungeprüft entfernt. Fehlende Header, falsche Präfixe und leere Tokens haben keinen expliziten Validierungs- oder Fehlervertrag. |
 | Moderatoridentität | Serverberechtigung und Moderatorzuordnung verwenden unterschiedliche Benutzerquellen ohne Gleichheitsprüfung. |
-| HTTP-Methoden | Keine Beschränkung in den Route-Attributen. |
 | Fehlerstatus | Explizite fachliche Fehler werden mit HTTP 200 zurückgegeben. |
 | Authentifizierung und Browserzugriff | Login-Verfahren, CORS, Cookies und gegebenenfalls CSRF-Schutz ergeben sich aus der weiteren Anwendungskonfiguration. |
 | Tokenverwaltung | Kein Refresh-Endpunkt und keine gerätespezifische Tokenverwaltung im Controller. |
@@ -364,9 +359,9 @@ Die API erstellt oder versendet keine Outlook-Termine. Sie nimmt keine Outlook-T
 
 ## Quellen und Prüfstand
 
-Die Endpunktbeschreibung basiert auf dem bereitgestellten `OutlookPluginController` in der Fassung vom 20. Oktober 2026 mit `logout(Request $request)`, Tokenabfrage über `Authorization` und expliziten Benutzerprüfungen bei Login und Logout.
+Die Endpunktbeschreibung basiert auf dem bereitgestellten `OutlookPluginController` in der Fassung vom 20. Oktober 2026 mit GET für Login, Logout und Serverliste, POST für Konferenzerstellung sowie einheitlicher Tokenübertragung als `Authorization: Bearer <token>`. Login und Logout enthalten explizite Benutzerprüfungen.
 
-1. [Symfony Routing – Matching HTTP Methods](https://symfony.com/doc/current/routing.html#matching-http-methods): Standardverhalten ohne Methodeneinschränkung.
+1. [Symfony Routing – Matching HTTP Methods](https://symfony.com/doc/current/routing.html#matching-http-methods): Festlegen zulässiger HTTP-Methoden über die Route-Option `methods`.
 2. [Symfony HttpFoundation](https://symfony.com/doc/current/components/http_foundation.html): Verarbeitung von Requestdaten und explizites Einlesen von JSON.
 
 Die Framework-Dokumentation wurde am 20. Oktober 2026 eingesehen. Die konkret installierte Symfony-Version ist unbekannt. Request- und Response-Beispiele sind aus dem Code abgeleitet und nicht gegen eine laufende Installation verifiziert.
