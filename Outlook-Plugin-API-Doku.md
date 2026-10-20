@@ -31,7 +31,7 @@ Beispieladressen und Zugangsdaten in dieser Dokumentation sind Platzhalter.
 
 ### Zugriffstoken abrufen
 
-`/login` verwendet den bereits authentifizierten Symfony-Benutzer. Der Endpunkt nimmt keine Zugangsdaten entgegen und führt selbst keine Benutzeranmeldung durch. Wie der Symfony-Benutzer authentifiziert wird, ergibt sich aus der Security-Konfiguration der Installation.
+`/outlooklogin` verwendet den bereits authentifizierten Symfony-Benutzer. Der Endpunkt nimmt keine Zugangsdaten entgegen und führt selbst keine Benutzeranmeldung durch. Wie der Symfony-Benutzer authentifiziert wird, ergibt sich aus der Security-Konfiguration der Installation.
 
 ### Token übermitteln
 
@@ -41,7 +41,7 @@ Für `/logout`, `/server` und `/createConference` wird einheitlich der folgende 
 Authorization: Bearer <token>
 ```
 
-`<token>` ist der von `/login` zurückgegebene Tokenwert. Das Präfix `Bearer ` wird nur beim Senden ergänzt; das JSON-Feld `token` enthält es nicht. Der frühere separate Header `token` wird nicht mehr ausgewertet.
+`<token>` ist der von `/outlooklogin` zurückgegebene Tokenwert. Das Präfix `Bearer ` wird nur beim Senden ergänzt; das JSON-Feld `token` enthält es nicht. Der frühere separate Header `token` wird nicht mehr ausgewertet.
 
 Der Controller entfernt mit `substr($request->headers->get('Authorization'), 7)` die ersten sieben Zeichen und verwendet den verbleibenden Wert für die Benutzersuche. Er prüft dabei nicht, ob das entfernte Präfix tatsächlich `Bearer ` lautet. Clients müssen trotzdem das oben dokumentierte Format verwenden. Ein Token-Header setzt durch den gezeigten Controller allein keinen Symfony-Security-Benutzer.
 
@@ -51,7 +51,7 @@ Zusätzliche Zugangsvoraussetzungen durch Firewall oder andere Anwendungskompone
 
 ### Token-Lebenszyklus
 
-- Ein vorhandenes, nicht leeres Token wird bei erneutem `/login` wiederverwendet.
+- Ein vorhandenes, nicht leeres Token wird bei erneutem `/outlooklogin` wiederverwendet.
 - Fehlt ein solches Token, erzeugt und speichert der Controller eines.
 - Der Controller implementiert keine Ablaufzeit und keinen Refresh-Endpunkt. Etwaige Regeln außerhalb des Controllers sind unbekannt.
 - `/logout` setzt das Token des über den Header gefundenen Benutzers auf `null`.
@@ -336,7 +336,7 @@ Diese API bietet keinen Endpunkt, um einen solchen Request anhand einer Request-
 ## Typischer Ablauf
 
 1. Einen Benutzer über den vorgesehenen Anmeldeweg der Installation authentifizieren.
-2. Über `/login` dessen Token und Anzeigenamen abrufen.
+2. Über `/outlooklogin` dessen Token und Anzeigenamen abrufen.
 3. Über `/server` mit `Authorization: Bearer <token>` die verfügbaren Server laden.
 4. Einen Server auswählen.
 5. Über `/createConference` mit `Authorization: Bearer <token>` und `server_id` einen Raum erstellen; dabei die zusätzliche Moderator-/Security-Anforderung beachten.
