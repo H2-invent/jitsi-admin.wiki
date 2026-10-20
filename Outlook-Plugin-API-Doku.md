@@ -4,15 +4,15 @@ Stand: 20. Oktober 2026
 
 Die API stellt ein Zugriffstoken für einen angemeldeten Benutzer bereit, listet dessen verfügbare Konferenzserver auf, erstellt Konferenzräume und widerruft das Zugriffstoken.
 
-Diese Dokumentation beschreibt den bereitgestellten Controller mit festgelegten HTTP-Methoden, Bearer-Token im Authorization-Header und expliziten Fehlerantworten für fehlende Benutzer bei Login und Logout. Die Endpunkte wurden nicht live getestet. Vorgelagerte Authentifizierung, CORS-Regeln und weitere Anwendungskonfigurationen sind nicht Bestandteil des vorliegenden Codes.
+Diese Dokumentation beschreibt die getrennten Controller `OutlookPluginLoginController` und `OutlookPluginController` mit festgelegten HTTP-Methoden, Bearer-Token im Authorization-Header und expliziten Fehlerantworten für fehlende Benutzer bei Login und Logout. Die Endpunkte wurden nicht live getestet. Vorgelagerte Authentifizierung, CORS-Regeln und weitere Anwendungskonfigurationen sind nicht Bestandteil des vorliegenden Codes.
 
 ## Basisadresse
 
 ```text
-https://<installation>/room/outlook/plugin
+https://<installation>
 ```
 
-`<installation>` steht für die Adresse der Jitsi-Admin-Installation einschließlich eines gegebenenfalls vorhandenen Installationspfads. Alle folgenden Endpunktpfade sind relativ zu dieser Basisadresse.
+`<installation>` steht für die Adresse der Jitsi-Admin-Installation einschließlich eines gegebenenfalls vorhandenen Installationspfads. Die unten angegebenen vollständigen Endpunktpfade werden an diese Installationsadresse angehängt. Der Login-Controller hat den Klassenpräfix `/room/outlook/plugin`; der API-Controller hat den Klassenpräfix `/api/v1/outlook/plugin`. Der Login ist kein Endpunkt unter dem API-Präfix. Ein zusätzlicher Routing-Präfix außerhalb des Controllers ist hier nicht berücksichtigt.
 
 Beispieladressen und Zugangsdaten in dieser Dokumentation sind Platzhalter.
 
@@ -20,28 +20,50 @@ Beispieladressen und Zugangsdaten in dieser Dokumentation sind Platzhalter.
 
 | Endpunkt | HTTP-Methode | Zweck | Identifizierung im Controller |
 | --- | --- | --- | --- |
-| `/outlooklogin` | `GET` | Zugriffstoken abrufen oder erzeugen | Bereits authentifizierter Symfony-Benutzer |
-| `/logout` | `GET` | Zugriffstoken widerrufen | Header `Authorization: Bearer <token>` |
-| `/server` | `GET` | Verfügbare Server auflisten | Header `Authorization: Bearer <token>` |
-| `/createConference` | `POST` | Konferenzraum erstellen | Header `Authorization: Bearer <token>`; zusätzlicher Symfony-Kontext für die Moderatorzuordnung |
+| `/room/outlook/plugin/outlooklogin` | `GET` | Zugriffstoken abrufen oder erzeugen | Bereits authentifizierter Symfony-Benutzer |
+| `/api/v1/outlook/plugin/logout` | `GET` | Zugriffstoken widerrufen | Header `Authorization: Bearer <token>` |
+| `/api/v1/outlook/plugin/server` | `GET` | Verfügbare Server auflisten | Header `Authorization: Bearer <token>` |
+| `/api/v1/outlook/plugin/createConference` | `POST` | Konferenzraum erstellen | Header `Authorization: Bearer <token>`; zusätzlicher Symfony-Kontext für die Moderatorzuordnung |
 
 **HTTP-Methoden:** Die Methoden in der Tabelle sind in den Route-Attributen über `methods` festgelegt. Sie sind Teil des API-Vertrags. [1] Login kann ein Token anlegen und Logout widerruft ein Token; beide Operationen werden in dieser Implementierung per GET aufgerufen.
+
+## Zusammensetzung der Routen
+
+| Controller | Klassenpräfix | Methodenpfad | Vollständiger Pfad |
+| --- | --- | --- | --- |
+| `OutlookPluginLoginController` | `/room/outlook/plugin` | `/outlooklogin` | `/room/outlook/plugin/outlooklogin` |
+| `OutlookPluginController` | `/api/v1/outlook/plugin` | `/logout` | `/api/v1/outlook/plugin/logout` |
+| `OutlookPluginController` | `/api/v1/outlook/plugin` | `/server` | `/api/v1/outlook/plugin/server` |
+| `OutlookPluginController` | `/api/v1/outlook/plugin` | `/createConference` | `/api/v1/outlook/plugin/createConference` |
+
+Der Login wird somit weder unter `/api/v1/outlook/plugin/outlooklogin` noch unter `/room/outlook/plugin/login` angeboten. Die Methodenattribute enthalten nur die jeweiligen Teilpfade; den Klassenpräfix nicht nochmals in den Methodenpfad schreiben.
+
+Beide Klassen verwenden den Namenspräfix `app_outlook_plugin`. Daraus ergeben sich ohne zusätzlich eingefügten Unterstrich folgende Routennamen:
+
+| Aktion | Symfony-Routenname |
+| --- | --- |
+| Login | `app_outlook_pluginlogin` |
+| Logout | `app_outlook_pluginlogout` |
+| Serverliste | `app_outlook_pluginserver` |
+| Konferenzerstellung | `app_outlook_plugincreateConference` |
+
+Die vollständigen Namen sind untereinander verschieden. Routen anderer Controller oder zusätzliche Importpräfixe sind hier nicht berücksichtigt. Die internen Routennamen sind keine URLs.
 
 ## Authentifizierung
 
 ### Zugriffstoken abrufen
 
-`/outlooklogin` verwendet den bereits authentifizierten Symfony-Benutzer. Der Endpunkt nimmt keine Zugangsdaten entgegen und führt selbst keine Benutzeranmeldung durch. Wie der Symfony-Benutzer authentifiziert wird, ergibt sich aus der Security-Konfiguration der Installation.
+`/room/outlook/plugin/outlooklogin` verwendet den bereits authentifizierten Symfony-Benutzer. Der Endpunkt nimmt keine Zugangsdaten entgegen und führt selbst keine Benutzeranmeldung durch. Wie der Symfony-Benutzer authentifiziert wird, ergibt sich aus der Security-Konfiguration der Installation.
 
 ### Token übermitteln
 
-Für `/logout`, `/server` und `/createConference` wird einheitlich der folgende Header verwendet:
+Für `/api/v1/outlook/plugin/logout`, `/api/v1/outlook/plugin/server` und `/api/v1/outlook/plugin/createConference` wird einheitlich der folgende Header verwendet:
 
 ```http
 Authorization: Bearer <token>
 ```
 
-`<token>` ist der von `/outlooklogin` zurückgegebene Tokenwert. Das Präfix `Bearer ` wird nur beim Senden ergänzt; das JSON-Feld `token` enthält es nicht. Der frühere separate Header `token` wird nicht mehr ausgewertet.
+`<token>` ist der von `/room/outlook/plugin/outlooklogin` zurückgegebene Tokenwert. Das Präfix `Bearer ` wird nur beim Senden ergänzt; das JSON-Feld `token` enthält es nicht. Der frühere separate Header `token` wird nicht mehr ausgewertet.
 
 Der Controller entfernt mit `substr($request->headers->get('Authorization'), 7)` die ersten sieben Zeichen und verwendet den verbleibenden Wert für die Benutzersuche. Er prüft dabei nicht, ob das entfernte Präfix tatsächlich `Bearer ` lautet. Clients müssen trotzdem das oben dokumentierte Format verwenden. Ein Token-Header setzt durch den gezeigten Controller allein keinen Symfony-Security-Benutzer.
 
@@ -51,10 +73,10 @@ Zusätzliche Zugangsvoraussetzungen durch Firewall oder andere Anwendungskompone
 
 ### Token-Lebenszyklus
 
-- Ein vorhandenes, nicht leeres Token wird bei erneutem `/outlooklogin` wiederverwendet.
+- Ein vorhandenes, nicht leeres Token wird bei erneutem `/room/outlook/plugin/outlooklogin` wiederverwendet.
 - Fehlt ein solches Token, erzeugt und speichert der Controller eines.
-- Der Controller implementiert keine Ablaufzeit und keinen Refresh-Endpunkt. Etwaige Regeln außerhalb des Controllers sind unbekannt.
-- `/logout` setzt das Token des über den Header gefundenen Benutzers auf `null`.
+- Die beiden Controller implementieren keine Ablaufzeit und keinen Refresh-Endpunkt. Etwaige Regeln außerhalb des Controllers sind unbekannt.
+- `/api/v1/outlook/plugin/logout` setzt das Token des über den Header gefundenen Benutzers auf `null`.
 - Alle Clients, die denselben Tokenwert verwenden, verlieren dadurch dessen Nutzbarkeit für weitere erfolgreiche Tokenabfragen.
 - Der Logout beendet im gezeigten Code keine Symfony-Web-Sitzung und löscht keine Konferenzräume.
 
@@ -62,7 +84,7 @@ Das Token sollte als undurchsichtige Zeichenfolge behandelt und ausschließlich 
 
 ## Allgemeines Antwortformat
 
-Die expliziten Antworten des Controllers haben den Inhaltstyp `application/json` und den Status **HTTP 200**. Dies gilt auch für die unten dokumentierten fachlichen Fehler.
+Die expliziten Antworten beider Controller haben den Inhaltstyp `application/json` und den Status **HTTP 200**. Dies gilt auch für die unten dokumentierten fachlichen Fehler.
 
 Eine fachliche Fehlerantwort hat folgende Form:
 
@@ -135,7 +157,7 @@ Der Wortlaut einschließlich der Schreibweise `loged` entspricht der Implementie
 ### Aufruf
 
 ```http
-GET /room/outlook/plugin/logout HTTP/1.1
+GET /api/v1/outlook/plugin/logout HTTP/1.1
 Host: jitsi-admin.example.test
 Accept: application/json
 Authorization: Bearer 0123456789abcdef0123456789abcdef
@@ -190,7 +212,7 @@ Ein wiederholter Logout mit einem bereits widerrufenen Token führt ebenfalls zu
 ### Aufruf
 
 ```http
-GET /room/outlook/plugin/server HTTP/1.1
+GET /api/v1/outlook/plugin/server HTTP/1.1
 Host: jitsi-admin.example.test
 Accept: application/json
 Authorization: Bearer 0123456789abcdef0123456789abcdef
@@ -252,7 +274,7 @@ Kein Benutzer zum Tokenwert gefunden, HTTP 200:
 ### Aufruf
 
 ```http
-POST /room/outlook/plugin/createConference HTTP/1.1
+POST /api/v1/outlook/plugin/createConference HTTP/1.1
 Host: jitsi-admin.example.test
 Accept: application/json
 Content-Type: application/x-www-form-urlencoded
@@ -336,12 +358,12 @@ Diese API bietet keinen Endpunkt, um einen solchen Request anhand einer Request-
 ## Typischer Ablauf
 
 1. Einen Benutzer über den vorgesehenen Anmeldeweg der Installation authentifizieren.
-2. Über `/outlooklogin` dessen Token und Anzeigenamen abrufen.
-3. Über `/server` mit `Authorization: Bearer <token>` die verfügbaren Server laden.
+2. Über `/room/outlook/plugin/outlooklogin` dessen Token und Anzeigenamen abrufen.
+3. Über `/api/v1/outlook/plugin/server` mit `Authorization: Bearer <token>` die verfügbaren Server laden.
 4. Einen Server auswählen.
-5. Über `/createConference` mit `Authorization: Bearer <token>` und `server_id` einen Raum erstellen; dabei die zusätzliche Moderator-/Security-Anforderung beachten.
+5. Über `/api/v1/outlook/plugin/createConference` mit `Authorization: Bearer <token>` und `server_id` einen Raum erstellen; dabei die zusätzliche Moderator-/Security-Anforderung beachten.
 6. Die zurückgegebene URL verwenden.
-7. Bei Bedarf das Token über `/logout` mit `Authorization: Bearer <token>` widerrufen.
+7. Bei Bedarf das Token über `/api/v1/outlook/plugin/logout` mit `Authorization: Bearer <token>` widerrufen.
 
 Die API erstellt oder versendet keine Outlook-Termine. Sie nimmt keine Outlook-Teilnehmerlisten entgegen und synchronisiert keine Terminänderungen.
 
@@ -359,7 +381,7 @@ Die API erstellt oder versendet keine Outlook-Termine. Sie nimmt keine Outlook-T
 
 ## Quellen und Prüfstand
 
-Die Endpunktbeschreibung basiert auf dem bereitgestellten `OutlookPluginController` in der Fassung vom 20. Oktober 2026 mit GET für Login, Logout und Serverliste, POST für Konferenzerstellung sowie einheitlicher Tokenübertragung als `Authorization: Bearer <token>`. Login und Logout enthalten explizite Benutzerprüfungen.
+Die Endpunktbeschreibung basiert auf den bereitgestellten Klassen `OutlookPluginLoginController` und `OutlookPluginController` vom 20. Oktober 2026. Die Pfade werden aus den jeweiligen Klassen- und Methodenattributen zusammengesetzt. Eine zusätzliche Routing-Konfiguration außerhalb dieser Klassen liegt nicht vor.
 
 1. [Symfony Routing – Matching HTTP Methods](https://symfony.com/doc/current/routing.html#matching-http-methods): Festlegen zulässiger HTTP-Methoden über die Route-Option `methods`.
 2. [Symfony HttpFoundation](https://symfony.com/doc/current/components/http_foundation.html): Verarbeitung von Requestdaten und explizites Einlesen von JSON.
