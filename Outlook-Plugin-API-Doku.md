@@ -20,8 +20,8 @@ Beispieladressen und Zugangsdaten in dieser Dokumentation sind Platzhalter.
 
 | Endpunkt | Empfohlene HTTP-Methode | Zweck | Identifizierung im Controller |
 | --- | --- | --- | --- |
-| `/login` | `POST` | Zugriffstoken abrufen oder erzeugen | Bereits authentifizierter Symfony-Benutzer |
-| `/logout` | `POST` | Zugriffstoken widerrufen | Header `Authorization` |
+| `/login` | `GET` | Zugriffstoken abrufen oder erzeugen | Bereits authentifizierter Symfony-Benutzer |
+| `/logout` | `GET` | Zugriffstoken widerrufen | Header `Authorization` |
 | `/server` | `GET` | Verfügbare Server auflisten | Header `Authorization` |
 | `/createConference` | `POST` | Konferenzraum erstellen | Header `token`; zusätzlicher Symfony-Kontext für die Moderatorzuordnung |
 
