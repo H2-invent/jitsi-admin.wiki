@@ -20,7 +20,7 @@ Beispieladressen und Zugangsdaten in dieser Dokumentation sind Platzhalter.
 
 | Endpunkt | HTTP-Methode | Zweck | Identifizierung im Controller |
 | --- | --- | --- | --- |
-| `/login` | `GET` | Zugriffstoken abrufen oder erzeugen | Bereits authentifizierter Symfony-Benutzer |
+| `/outlooklogin` | `GET` | Zugriffstoken abrufen oder erzeugen | Bereits authentifizierter Symfony-Benutzer |
 | `/logout` | `GET` | Zugriffstoken widerrufen | Header `Authorization: Bearer <token>` |
 | `/server` | `GET` | Verfügbare Server auflisten | Header `Authorization: Bearer <token>` |
 | `/createConference` | `POST` | Konferenzraum erstellen | Header `Authorization: Bearer <token>`; zusätzlicher Symfony-Kontext für die Moderatorzuordnung |
@@ -82,7 +82,7 @@ Authentifizierungsfehler, Exceptions, Proxyfehler und Weiterleitungen können an
 ### Aufruf
 
 ```http
-GET /room/outlook/plugin/login HTTP/1.1
+GET /room/outlook/plugin/outlooklogin HTTP/1.1
 Host: jitsi-admin.example.test
 Accept: application/json
 ```
