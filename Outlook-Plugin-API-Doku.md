@@ -351,7 +351,8 @@ Die Einwahldaten werden aus dem Rückgabewert von `$server->getJigasiNumberUrl()
   "message": "Einwahlnummern",
   "numbers": {
     "DE": "04122/012345",
-    "CH": "04122/012345"
+    "CH": "04122/012345",
+    "Zentrale": "04122/067890"
   },
   "numbersEnabled": true
 }
@@ -360,10 +361,11 @@ Die Einwahldaten werden aus dem Rückgabewert von `$server->getJigasiNumberUrl()
 | Konfigurationsfeld | Bedeutung im bereitgestellten Schema |
 | --- | --- |
 | `message` | Anzeigetext für die Einwahlnummern |
-| `numbers` | Zuordnung von Länderschlüsseln zu Telefonnummern als Zeichenfolgen |
-| `numbers.DE` | Telefonnummer für den Schlüssel `DE` |
-| `numbers.CH` | Telefonnummer für den Schlüssel `CH` |
+| `numbers` | Dynamisches Objekt mit beliebig vielen Einträgen: Jeder Schlüssel ist die frei gewählte Bezeichnung einer Telefonnummer, der zugehörige Wert die Telefonnummer als Zeichenfolge. |
+| `numbers["<Bezeichnung>"]` | Telefonnummer zur jeweiligen Bezeichnung; beispielsweise `DE`, `CH`, `Zentrale` oder eine andere konfigurierte Bezeichnung. |
 | `numbersEnabled` | Aktivierungskennzeichen der Konfiguration; dieser Controller wertet es nicht aus |
+
+`DE` und `CH` sind ausschließlich Beispielbezeichnungen. Die Schlüssel müssen keine Ländercodes sein und sind nicht auf eine vorgegebene Auswahl beschränkt. Jeder Schlüssel dient als Bezeichnung der zugehörigen Nummer. Die Anzahl der Einträge ist nicht festgelegt; weitere Bezeichnungen und Telefonnummern können ergänzt werden.
 
 Dies ist das bereitgestellte Konfigurationsschema, keine vom Controller erzwungene Validierung. Der Controller dekodiert den Wert mit `json_decode()` und übernimmt das vollständige Ergebnis. Er prüft weder die Felder noch deren Typen und normalisiert keine Telefonnummern. Die Telefonnummern sind Beispiele und müssen für die jeweilige Installation konfiguriert werden.
 
@@ -382,7 +384,8 @@ Für die obige Konfiguration und eine beispielhafte Caller-ID `12345678` wird fo
         "message": "Einwahlnummern",
         "numbers": {
           "DE": "04122/012345",
-          "CH": "04122/012345"
+          "CH": "04122/012345",
+          "Zentrale": "04122/067890"
         },
         "numbersEnabled": true
       },
@@ -392,15 +395,14 @@ Für die obige Konfiguration und eine beispielhafte Caller-ID `12345678` wird fo
 ]
 ```
 
-**Die doppelte Verschachtelung von `numbers` entspricht der Implementierung:** Unter `phone.numbers` steht das gesamte dekodierte Konfigurationsobjekt. Die einzelnen Telefonnummern stehen deshalb unter `phone.numbers.numbers.DE` beziehungsweise `phone.numbers.numbers.CH`.
+**Die doppelte Verschachtelung von `numbers` entspricht der Implementierung:** Unter `phone.numbers` steht das gesamte dekodierte Konfigurationsobjekt. Die einzelnen Telefonnummern sind deshalb über `phone.numbers.numbers["<Bezeichnung>"]` erreichbar. `<Bezeichnung>` steht dabei für den jeweiligen tatsächlichen Schlüssel, etwa `DE`, `CH` oder `Zentrale`, und ist kein festes Feld.
 
 | Antwortfeld innerhalb eines Konferenzobjekts | Herkunft und Bedeutung |
 | --- | --- |
 | `phone.numbers` | Vollständiges Ergebnis von `json_decode($server->getJigasiNumberUrl())`; beim bereitgestellten Schema ein Objekt |
 | `phone.numbers.message` | Anzeigetext aus der Konfiguration |
-| `phone.numbers.numbers` | Länderzuordnung der Telefonnummern aus der Konfiguration |
-| `phone.numbers.numbers.DE` | Konfigurierte Telefonnummer für `DE` |
-| `phone.numbers.numbers.CH` | Konfigurierte Telefonnummer für `CH` |
+| `phone.numbers.numbers` | Dynamische Zuordnung frei gewählter Bezeichnungen zu Telefonnummern aus der Konfiguration |
+| `phone.numbers.numbers["<Bezeichnung>"]` | Telefonnummer für den jeweiligen tatsächlichen Schlüssel; die Anzahl und die Bezeichnungen der Einträge sind nicht festgelegt. |
 | `phone.numbers.numbersEnabled` | Unverändert übernommenes Aktivierungskennzeichen |
 | `phone.dialIn` | Caller-ID des erzeugten Raums aus `getCallerRoom()->getCallerId()`; im Beispiel eine Zeichenfolge |
 
@@ -424,7 +426,8 @@ Beispiel für eine teilweise gefüllte Antwort, wenn `numbers` bereits gesetzt w
     "message": "Einwahlnummern",
     "numbers": {
       "DE": "04122/012345",
-      "CH": "04122/012345"
+      "CH": "04122/012345",
+      "Zentrale": "04122/067890"
     },
     "numbersEnabled": true
   }
@@ -435,7 +438,7 @@ Dieses Beispiel zeigt nur den Wert des Feldes `phone`; `dialIn` fehlt. Eine abge
 
 #### Verwendung im Outlook-Plugin
 
-Clients müssen sowohl `phone: []` als auch ein gegebenenfalls unvollständiges `phone`-Objekt verarbeiten können. Für das bereitgestellte Schema können sie den Anzeigetext aus `phone.numbers.message`, die Telefonnummern aus `phone.numbers.numbers` und die Caller-ID aus `phone.dialIn` übernehmen. Vor der Anzeige müssen sie prüfen, ob diese Felder vorhanden sind und die erwarteten Typen haben.
+Clients müssen sowohl `phone: []` als auch ein gegebenenfalls unvollständiges `phone`-Objekt verarbeiten können. Für das bereitgestellte Schema können sie den Anzeigetext aus `phone.numbers.message`, die Telefonnummern aus `phone.numbers.numbers` und die Caller-ID aus `phone.dialIn` übernehmen. Der Client muss alle Einträge von `phone.numbers.numbers` dynamisch durchlaufen und jeweils den Schlüssel als Bezeichnung sowie den Wert als Telefonnummer verwenden. Er darf keine feste Liste von Bezeichnungen wie `DE` oder `CH` voraussetzen. Vor der Anzeige muss er prüfen, ob die Felder vorhanden sind und die erwarteten Typen haben.
 
 Soll die Oberfläche `numbersEnabled: false` berücksichtigen, muss der Client das Flag selbst auswerten. Der Controller filtert die Einwahldaten nicht anhand dieses Werts. Ein bestimmter Wählstring lässt sich aus dem Controller allein nicht ableiten.
 
@@ -483,12 +486,12 @@ Die API erstellt oder versendet keine Outlook-Termine. Sie nimmt keine Outlook-T
 | Tokenverwaltung | Kein Refresh-Endpunkt und keine gerätespezifische Tokenverwaltung im Controller. |
 | Raumverwaltung | Keine Endpunkte zum Auflisten, Aktualisieren oder Löschen von Räumen in diesem Controller. |
 | Einwahlkonfiguration | Keine Schema- oder Feldvalidierung; `numbersEnabled` wird unverändert ausgegeben, aber nicht ausgewertet. |
-| Einwahlantwort | `phone` ist ohne Konfiguration `[]`, sonst gegebenenfalls ein unvollständiges Objekt; die Länderzuordnung liegt beim bereitgestellten Schema unter `phone.numbers.numbers`. |
+| Einwahlantwort | `phone` ist ohne Konfiguration `[]`, sonst gegebenenfalls ein unvollständiges Objekt; die dynamische Zuordnung von Bezeichnungen zu Telefonnummern liegt unter `phone.numbers.numbers`. |
 | Einwahlfehler | Ungültiges JSON löst hier keine Exception aus; `catch (\Exception)` erfasst keine `\Error`-Instanzen. |
 
 ## Quellen und Prüfstand
 
-Grundlage ist die bereitgestellte Bestandsdokumentation mit Stand vom 20. Oktober 2026. Die Angaben zum `OutlookPluginController`, insbesondere Moderatorzuordnung und Telefoneinwahldaten, wurden anhand des in dieser Unterhaltung bereitgestellten Controllercodes am 27. Oktober 2026 aktualisiert. Der Code des `OutlookPluginLoginController` liegt für diese Überarbeitung nicht vor; dessen Beschreibung wurde aus der Bestandsdokumentation übernommen und nicht erneut am Code geprüft. Die API-Pfade ergeben sich aus den Klassen- und Methodenattributen. Eine zusätzliche Routing-Konfiguration außerhalb dieser Klassen liegt nicht vor.
+Grundlage ist die bereitgestellte Bestandsdokumentation mit Stand vom 20. Oktober 2026. Die Angaben zum `OutlookPluginController`, insbesondere Moderatorzuordnung und Telefoneinwahldaten, wurden anhand des in dieser Unterhaltung bereitgestellten Controllercodes am 27. Oktober 2026 aktualisiert. Die Bedeutung der Nummernschlüssel als frei wählbare Bezeichnungen sowie die erweiterbare Anzahl der Einträge wurden anhand der ergänzenden Angaben des Nutzers präzisiert. Der Code des `OutlookPluginLoginController` liegt für diese Überarbeitung nicht vor; dessen Beschreibung wurde aus der Bestandsdokumentation übernommen und nicht erneut am Code geprüft. Die API-Pfade ergeben sich aus den Klassen- und Methodenattributen. Eine zusätzliche Routing-Konfiguration außerhalb dieser Klassen liegt nicht vor.
 
 1. [Symfony Routing – Matching HTTP Methods](https://symfony.com/doc/current/routing.html#matching-http-methods): Festlegen zulässiger HTTP-Methoden über die Route-Option `methods`.
 2. [Symfony HttpFoundation](https://symfony.com/doc/current/components/http_foundation.html): Verarbeitung von Requestdaten und explizites Einlesen von JSON.
