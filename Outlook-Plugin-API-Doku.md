@@ -1,8 +1,8 @@
 # Jitsi Admin – Outlook-Plugin-API
 
-Stand: 20. Oktober 2026
+Stand: 27. Oktober 2026
 
-Die API stellt ein Zugriffstoken für einen angemeldeten Benutzer bereit, listet dessen verfügbare Konferenzserver auf, erstellt Konferenzräume und widerruft das Zugriffstoken.
+Die API stellt ein Zugriffstoken für einen angemeldeten Benutzer bereit, listet dessen verfügbare Konferenzserver auf, erstellt Konferenzräume mit optionalen Telefoneinwahldaten und widerruft das Zugriffstoken.
 
 Diese Dokumentation beschreibt die getrennten Controller `OutlookPluginLoginController` und `OutlookPluginController` mit festgelegten HTTP-Methoden, Bearer-Token im Authorization-Header und expliziten Fehlerantworten für fehlende Benutzer bei Login und Logout. Die Endpunkte wurden nicht live getestet. Vorgelagerte Authentifizierung, CORS-Regeln und weitere Anwendungskonfigurationen sind nicht Bestandteil des vorliegenden Codes.
 
@@ -23,7 +23,7 @@ Beispieladressen und Zugangsdaten in dieser Dokumentation sind Platzhalter.
 | `/room/outlook/plugin/outlooklogin` | `GET` | Zugriffstoken abrufen oder erzeugen | Bereits authentifizierter Symfony-Benutzer |
 | `/api/v1/outlook/plugin/logout` | `GET` | Zugriffstoken widerrufen | Header `Authorization: Bearer <token>` |
 | `/api/v1/outlook/plugin/server` | `GET` | Verfügbare Server auflisten | Header `Authorization: Bearer <token>` |
-| `/api/v1/outlook/plugin/createConference` | `POST` | Konferenzraum erstellen | Header `Authorization: Bearer <token>`; zusätzlicher Symfony-Kontext für die Moderatorzuordnung |
+| `/api/v1/outlook/plugin/createConference` | `POST` | Konferenzraum erstellen | Header `Authorization: Bearer <token>`; Moderator ist der Tokenbenutzer |
 
 **HTTP-Methoden:** Die Methoden in der Tabelle sind in den Route-Attributen über `methods` festgelegt. Sie sind Teil des API-Vertrags. [1] Login kann ein Token anlegen und Logout widerruft ein Token; beide Operationen werden in dieser Implementierung per GET aufgerufen.
 
@@ -298,7 +298,7 @@ Weitere Felder wie Titel, Beginn, Ende, Zeitzone, Teilnehmer oder Terminbeschrei
 
 Der ausgewählte Server muss in der von `getServersFromUser($user)` gelieferten Liste des Tokenbenutzers enthalten sein.
 
-**Die Moderatorzuordnung verwendet eine andere Identitätsquelle:** Der Moderator wird auf `$this->getUser()` gesetzt. Die Methode gleicht diesen Symfony-Benutzer nicht mit dem Tokenbenutzer ab. Ein Token allein garantiert daher keine korrekte Moderatorzuordnung. Ohne Symfony-Benutzer wird `null` an `setModerator()` übergeben; die Folgen hängen von Entity und weiteren Diensten ab.
+Der Moderator wird mit `setModerator($user)` auf denselben Benutzer gesetzt, der anhand des Plugin-Tokens gefunden wurde. Serverberechtigung und Moderatorzuordnung verwenden damit dieselbe Identitätsquelle. Ein zusätzlicher Symfony-Security-Benutzer wird von dieser Methode für die Moderatorzuordnung nicht verwendet; weitere Zugangsvoraussetzungen können sich aus der Security-Konfiguration der Installation ergeben.
 
 ### Verhalten
 
@@ -306,37 +306,138 @@ Der ausgewählte Server muss in der von `getServersFromUser($user)` gelieferten 
 2. Die ersten sieben Zeichen des Authorization-Headers entfernen und den Benutzer anhand des verbleibenden Tokenwerts laden.
 3. Serverberechtigung des Tokenbenutzers prüfen.
 4. Einen neuen Raum mit einem generierten Namen anlegen.
-5. Den Symfony-Benutzer als Moderator setzen.
+5. Den über das Plugin-Token gefundenen Benutzer als Moderator setzen.
 6. `public`, `totalOpenRooms` und `isFastConference` auf `true` setzen.
 7. Den Raum speichern.
-8. Den Link über die Route `own_room_startPage` mit der Raum-UID generieren, durch `CreateHttpsUrl` verarbeiten und zusammen mit dem Raumnamen zurückgeben.
+8. Falls `getJigasiNumberUrl()` einen truthy Wert liefert, diesen als JSON dekodieren und das Ergebnis unter `phone.numbers` ablegen; anschließend die Caller-ID aus `$room->getCallerRoom()->getCallerId()` unter `phone.dialIn` ergänzen.
+9. Den Link über die Route `own_room_startPage` mit der Raum-UID generieren, durch `CreateHttpsUrl` verarbeiten und zusammen mit dem Raumnamen, der Raum-ID und `phone` zurückgeben.
 
 Die detaillierte Bedeutung der Raumflags und die Zugangsbedingungen der Zielseite sind nicht aus diesem Controller allein ableitbar.
 
-### Erfolgsantwort
+### Erfolgsantwort ohne Telefoneinwahldaten
 
-HTTP 200; Pfad und Titel sind illustrative Platzhalter:
+HTTP 200; URL, Titel und ID sind illustrative Platzhalter:
 
 ```json
 [
   {
     "url": "https://jitsi-admin.example.test/example-room-link",
-    "title": "example-generated-room-name"
-    "id": "23"
-
+    "title": "example-generated-room-name",
+    "id": 23,
+    "phone": []
   }
 ]
 ```
 
-Die Antwort ist ein **Array mit einem Objekt**.
+Die Antwort ist ein **Array mit einem Objekt**. Das Feld `phone` ist immer vorhanden, wenn diese Erfolgsantwort erreicht wird. Ohne konfigurierte Einwahldaten wird es als leeres JSON-Array `[]` ausgegeben.
 
 | Feld | Bedeutung |
 | --- | --- |
 | `url` | Generierter Link zur Raum-Startseite; unverändert verwenden |
 | `title` | Name des erzeugten Raums aus `getName()` |
-| `id` | ID der neuen Konferenz als Integer` |
+| `id` | ID der neuen Konferenz aus `getId()`; im Beispiel eine Zahl |
+| `phone` | Telefoneinwahldaten als Objekt, sofern vorhanden; sonst `[]`. Bei einer gefangenen Exception kann das Objekt unvollständig sein. |
 
-Die tatsächliche URL-Struktur hängt von der Routendefinition und dem URL-Service ab. Sie darf nicht aus dem Beispiel abgeleitet werden. Separate Raum-IDs, UIDs oder unterschiedliche Moderator- und Teilnehmerlinks werden nicht zurückgegeben.
+Der konkrete Typ von `id` ergibt sich aus dem Entity-Getter; der Controller nimmt keine Typumwandlung vor. Die tatsächliche URL-Struktur hängt von der Routendefinition und dem URL-Service ab. Sie darf nicht aus dem Beispiel abgeleitet werden. Die Raum-UID sowie separate Moderator- und Teilnehmerlinks werden nicht als eigene Felder zurückgegeben.
+
+### Telefoneinwahlnummern
+
+#### Konfiguration am Server
+
+Die Einwahldaten werden aus dem Rückgabewert von `$server->getJigasiNumberUrl()` gelesen. Trotz des Methodennamens behandelt dieser Controller den Wert als **JSON-Zeichenfolge** und führt keinen HTTP-Abruf aus. Für das bereitgestellte Schema kann die Konfiguration so aussehen:
+
+```json
+{
+  "message": "Einwahlnummern",
+  "numbers": {
+    "DE": "04122/012345",
+    "CH": "04122/012345"
+  },
+  "numbersEnabled": true
+}
+```
+
+| Konfigurationsfeld | Bedeutung im bereitgestellten Schema |
+| --- | --- |
+| `message` | Anzeigetext für die Einwahlnummern |
+| `numbers` | Zuordnung von Länderschlüsseln zu Telefonnummern als Zeichenfolgen |
+| `numbers.DE` | Telefonnummer für den Schlüssel `DE` |
+| `numbers.CH` | Telefonnummer für den Schlüssel `CH` |
+| `numbersEnabled` | Aktivierungskennzeichen der Konfiguration; dieser Controller wertet es nicht aus |
+
+Dies ist das bereitgestellte Konfigurationsschema, keine vom Controller erzwungene Validierung. Der Controller dekodiert den Wert mit `json_decode()` und übernimmt das vollständige Ergebnis. Er prüft weder die Felder noch deren Typen und normalisiert keine Telefonnummern. Die Telefonnummern sind Beispiele und müssen für die jeweilige Installation konfiguriert werden.
+
+#### Erfolgsantwort mit Einwahlnummern
+
+Für die obige Konfiguration und eine beispielhafte Caller-ID `12345678` wird folgende Antwort geliefert:
+
+```json
+[
+  {
+    "url": "https://jitsi-admin.example.test/example-room-link",
+    "title": "example-generated-room-name",
+    "id": 23,
+    "phone": {
+      "numbers": {
+        "message": "Einwahlnummern",
+        "numbers": {
+          "DE": "04122/012345",
+          "CH": "04122/012345"
+        },
+        "numbersEnabled": true
+      },
+      "dialIn": "12345678"
+    }
+  }
+]
+```
+
+**Die doppelte Verschachtelung von `numbers` entspricht der Implementierung:** Unter `phone.numbers` steht das gesamte dekodierte Konfigurationsobjekt. Die einzelnen Telefonnummern stehen deshalb unter `phone.numbers.numbers.DE` beziehungsweise `phone.numbers.numbers.CH`.
+
+| Antwortfeld innerhalb eines Konferenzobjekts | Herkunft und Bedeutung |
+| --- | --- |
+| `phone.numbers` | Vollständiges Ergebnis von `json_decode($server->getJigasiNumberUrl())`; beim bereitgestellten Schema ein Objekt |
+| `phone.numbers.message` | Anzeigetext aus der Konfiguration |
+| `phone.numbers.numbers` | Länderzuordnung der Telefonnummern aus der Konfiguration |
+| `phone.numbers.numbers.DE` | Konfigurierte Telefonnummer für `DE` |
+| `phone.numbers.numbers.CH` | Konfigurierte Telefonnummer für `CH` |
+| `phone.numbers.numbersEnabled` | Unverändert übernommenes Aktivierungskennzeichen |
+| `phone.dialIn` | Caller-ID des erzeugten Raums aus `getCallerRoom()->getCallerId()`; im Beispiel eine Zeichenfolge |
+
+`phone.dialIn` ist die raumbezogene Caller-ID und keine zusätzliche Telefonnummer. Der Controller gibt sie ohne Typumwandlung zurück. Das genaue Wahlverfahren, etwa erforderliche Trennzeichen oder eine abschließende Taste, ist im bereitgestellten Controller nicht definiert.
+
+#### Fehlende oder fehlerhafte Einwahldaten
+
+| Fall | Verhalten des aktuellen Controllers |
+| --- | --- |
+| Keine Einwahlkonfiguration, etwa `null` oder eine leere Zeichenfolge | `phone` bleibt `[]`; `getCallerRoom()` wird in diesem Zweig nicht aufgerufen. |
+| Gültige Konfiguration mit `numbersEnabled: false` | Die Konfiguration und die Caller-ID werden trotzdem zurückgegeben, sofern deren Ermittlung gelingt. Das Flag unterdrückt die Ausgabe nicht. |
+| Ungültiges JSON | `json_decode()` liefert `null`, ohne eine Exception auszulösen. Bei erfolgreicher Caller-Abfrage enthält `phone` die Felder `numbers: null` und `dialIn`; dieser JSON-Fehler wird nicht protokolliert. |
+| Eine `\Exception` beim Ermitteln der Einwahldaten | Die Exception-Nachricht wird mit `logger->error()` protokolliert. Bereits gesetzte Felder bleiben erhalten; die Verarbeitung setzt anschließend mit der URL-Erzeugung fort. |
+| Kein Caller-Objekt, sodass `getCallerId()` auf `null` aufgerufen wird | Der daraus entstehende `\Error` wird von `catch (\Exception)` nicht abgefangen. Die normale JSON-Erfolgsantwort ist in diesem Fall nicht zugesichert. |
+
+Beispiel für eine teilweise gefüllte Antwort, wenn `numbers` bereits gesetzt wurde und anschließend eine `\Exception` beim Caller-Zugriff auftritt:
+
+```json
+{
+  "numbers": {
+    "message": "Einwahlnummern",
+    "numbers": {
+      "DE": "04122/012345",
+      "CH": "04122/012345"
+    },
+    "numbersEnabled": true
+  }
+}
+```
+
+Dieses Beispiel zeigt nur den Wert des Feldes `phone`; `dialIn` fehlt. Eine abgefangene Exception in diesem Block führt nicht zu einer eigenen fachlichen Fehlerantwort. Da der Raum vor dem Ermitteln der Einwahldaten gespeichert wird, kann er auch bei einem nachfolgenden Fehler bereits existieren.
+
+#### Verwendung im Outlook-Plugin
+
+Clients müssen sowohl `phone: []` als auch ein gegebenenfalls unvollständiges `phone`-Objekt verarbeiten können. Für das bereitgestellte Schema können sie den Anzeigetext aus `phone.numbers.message`, die Telefonnummern aus `phone.numbers.numbers` und die Caller-ID aus `phone.dialIn` übernehmen. Vor der Anzeige müssen sie prüfen, ob diese Felder vorhanden sind und die erwarteten Typen haben.
+
+Soll die Oberfläche `numbersEnabled: false` berücksichtigen, muss der Client das Flag selbst auswerten. Der Controller filtert die Einwahldaten nicht anhand dieses Werts. Ein bestimmter Wählstring lässt sich aus dem Controller allein nicht ableiten.
 
 ### Fehlerantworten
 
@@ -354,7 +455,7 @@ Die Prüfung erfolgt in dieser Reihenfolge. Für fehlende oder ungeeignet typisi
 
 Jeder erfolgreiche Aufruf erstellt einen neuen Raum. Ein Idempotenzschlüssel ist nicht implementiert.
 
-Nach einem Timeout oder Verbindungsabbruch kann der Raum bereits angelegt sein. Das gilt auch bei einem Fehler während der URL-Erzeugung, da der Raum vorher gespeichert wird. Automatische Wiederholungen können daher zusätzliche Räume erzeugen.
+Nach einem Timeout oder Verbindungsabbruch kann der Raum bereits angelegt sein. Das gilt auch bei einem nicht abgefangenen Fehler während der Ermittlung der Einwahldaten oder bei einem Fehler während der URL-Erzeugung, da der Raum vorher gespeichert wird. Automatische Wiederholungen können daher zusätzliche Räume erzeugen.
 
 Diese API bietet keinen Endpunkt, um einen solchen Request anhand einer Request-ID nachzuschlagen oder den erzeugten Raum zu löschen.
 
@@ -364,8 +465,8 @@ Diese API bietet keinen Endpunkt, um einen solchen Request anhand einer Request-
 2. Über `/room/outlook/plugin/outlooklogin` dessen Token und Anzeigenamen abrufen.
 3. Über `/api/v1/outlook/plugin/server` mit `Authorization: Bearer <token>` die verfügbaren Server laden.
 4. Einen Server auswählen.
-5. Über `/api/v1/outlook/plugin/createConference` mit `Authorization: Bearer <token>` und `server_id` einen Raum erstellen; dabei die zusätzliche Moderator-/Security-Anforderung beachten.
-6. Die zurückgegebene URL verwenden.
+5. Über `/api/v1/outlook/plugin/createConference` mit `Authorization: Bearer <token>` und `server_id` einen Raum erstellen; der Tokenbenutzer wird als Moderator gesetzt.
+6. Die zurückgegebene URL verwenden und bei vorhandenen Einwahldaten die Telefonnummern sowie die Caller-ID für den Termintext aufbereiten.
 7. Bei Bedarf das Token über `/api/v1/outlook/plugin/logout` mit `Authorization: Bearer <token>` widerrufen.
 
 Die API erstellt oder versendet keine Outlook-Termine. Sie nimmt keine Outlook-Teilnehmerlisten entgegen und synchronisiert keine Terminänderungen.
@@ -376,17 +477,20 @@ Die API erstellt oder versendet keine Outlook-Termine. Sie nimmt keine Outlook-T
 | --- | --- |
 | Uneinheitliche Fehlermeldungen | Login verwendet `No user loged in`, Logout `No user loged found`; Serverliste und Konferenzerstellung verwenden bei fehlendem Tokenbenutzer `User not found`. |
 | Header-Validierung | Die ersten sieben Zeichen werden ungeprüft entfernt. Fehlende Header, falsche Präfixe und leere Tokens haben keinen expliziten Validierungs- oder Fehlervertrag. |
-| Moderatoridentität | Serverberechtigung und Moderatorzuordnung verwenden unterschiedliche Benutzerquellen ohne Gleichheitsprüfung. |
+| Moderatoridentität | Serverberechtigung und Moderatorzuordnung verwenden im aktuellen `OutlookPluginController` denselben Tokenbenutzer. Weitere Security-Anforderungen hängen von der Installation ab. |
 | Fehlerstatus | Explizite fachliche Fehler werden mit HTTP 200 zurückgegeben. |
 | Authentifizierung und Browserzugriff | Login-Verfahren, CORS, Cookies und gegebenenfalls CSRF-Schutz ergeben sich aus der weiteren Anwendungskonfiguration. |
 | Tokenverwaltung | Kein Refresh-Endpunkt und keine gerätespezifische Tokenverwaltung im Controller. |
 | Raumverwaltung | Keine Endpunkte zum Auflisten, Aktualisieren oder Löschen von Räumen in diesem Controller. |
+| Einwahlkonfiguration | Keine Schema- oder Feldvalidierung; `numbersEnabled` wird unverändert ausgegeben, aber nicht ausgewertet. |
+| Einwahlantwort | `phone` ist ohne Konfiguration `[]`, sonst gegebenenfalls ein unvollständiges Objekt; die Länderzuordnung liegt beim bereitgestellten Schema unter `phone.numbers.numbers`. |
+| Einwahlfehler | Ungültiges JSON löst hier keine Exception aus; `catch (\Exception)` erfasst keine `\Error`-Instanzen. |
 
 ## Quellen und Prüfstand
 
-Die Endpunktbeschreibung basiert auf den bereitgestellten Klassen `OutlookPluginLoginController` und `OutlookPluginController` vom 20. Oktober 2026. Die Pfade werden aus den jeweiligen Klassen- und Methodenattributen zusammengesetzt. Eine zusätzliche Routing-Konfiguration außerhalb dieser Klassen liegt nicht vor.
+Grundlage ist die bereitgestellte Bestandsdokumentation mit Stand vom 20. Oktober 2026. Die Angaben zum `OutlookPluginController`, insbesondere Moderatorzuordnung und Telefoneinwahldaten, wurden anhand des in dieser Unterhaltung bereitgestellten Controllercodes am 27. Oktober 2026 aktualisiert. Der Code des `OutlookPluginLoginController` liegt für diese Überarbeitung nicht vor; dessen Beschreibung wurde aus der Bestandsdokumentation übernommen und nicht erneut am Code geprüft. Die API-Pfade ergeben sich aus den Klassen- und Methodenattributen. Eine zusätzliche Routing-Konfiguration außerhalb dieser Klassen liegt nicht vor.
 
 1. [Symfony Routing – Matching HTTP Methods](https://symfony.com/doc/current/routing.html#matching-http-methods): Festlegen zulässiger HTTP-Methoden über die Route-Option `methods`.
 2. [Symfony HttpFoundation](https://symfony.com/doc/current/components/http_foundation.html): Verarbeitung von Requestdaten und explizites Einlesen von JSON.
 
-Die Framework-Dokumentation wurde am 20. Oktober 2026 eingesehen. Die konkret installierte Symfony-Version ist unbekannt. Request- und Response-Beispiele sind aus dem Code abgeleitet und nicht gegen eine laufende Installation verifiziert.
+Laut Bestandsdokumentation wurde die Framework-Dokumentation am 20. Oktober 2026 eingesehen; bei dieser Überarbeitung wurde sie nicht erneut geprüft. Die konkret installierte Symfony-Version ist unbekannt. Request- und Response-Beispiele sind aus dem Code abgeleitet und nicht gegen eine laufende Installation verifiziert.
