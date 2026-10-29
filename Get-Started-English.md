@@ -40,8 +40,7 @@ To access the Open Datenschutzcenter, you need to adjust your DNS settings or th
 ```
 
 ### Step 5: Register your User account
-After completing these steps, you should be able to access the application (e.g. http://dev.domain.de) with any Browser. On the login screen of the application, you can click "Register" to create your first user. After the Registration, you get redirected to the ODC application to create your first Company.
-
+After completing these steps, you should be able to access the application (e.g. http://dev.domain.de) with any Browser. On the login screen of the application, you can click "Register" to create your first user. After the Registration, you get redirected to the meetling application to create your first server.
 
 
 # (Optional) Working directory
