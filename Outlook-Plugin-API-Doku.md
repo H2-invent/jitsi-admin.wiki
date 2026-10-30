@@ -319,17 +319,15 @@ Die detaillierte Bedeutung der Raumflags und die Zugangsbedingungen der Zielseit
 HTTP 200; URL, Titel und ID sind illustrative Platzhalter:
 
 ```json
-[
   {
     "url": "https://jitsi-admin.example.test/example-room-link",
     "title": "example-generated-room-name",
     "id": 23,
     "phone": []
   }
-]
 ```
 
-Die Antwort ist ein **Array mit einem Objekt**. Das Feld `phone` ist immer vorhanden, wenn diese Erfolgsantwort erreicht wird. Ohne konfigurierte Einwahldaten wird es als leeres JSON-Array `[]` ausgegeben.
+Die Antwort ist ein **Objekt**. Das Feld `phone` ist immer vorhanden, wenn diese Erfolgsantwort erreicht wird. Ohne konfigurierte Einwahldaten wird es als leeres JSON-Array `[]` ausgegeben.
 
 | Feld | Bedeutung |
 | --- | --- |
